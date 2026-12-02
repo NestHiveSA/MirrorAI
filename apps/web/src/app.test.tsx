@@ -43,7 +43,7 @@ describe("App", () => {
     for (const title of ["تحقّق", "اختبر", "شاهد واستمع", "المتجر", "تعلّم", "عن التطبيق"]) {
       expect(markup).toContain(title);
     }
-    expect(markup).toContain("https://souktree.ma");
+    expect(markup).toContain("https://store.nesthive.ma");
     expect(markup).not.toContain("Raw JSON");
     expect(markup).not.toContain("HTTP status");
   });

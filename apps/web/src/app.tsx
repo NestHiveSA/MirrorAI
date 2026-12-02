@@ -5,10 +5,11 @@ import { buildRequestBody } from "./request";
 import { LIMITS, SCORE_MEANING, actionsFor, copyForSignal, levelClassName, levelLabel, summaryFor } from "./copy";
 import { type Lang, type UiText, dirFor, readStoredLang, storeLang, ui } from "./i18n";
 import { lessons, quiz, scoreLevel } from "./learn";
+import { AppSoon, AssessScreen, FieldStory, Hero, isNativeApp, siteText } from "./site";
 
-type Tab = "home" | "check" | "learn" | "quiz" | "media" | "about";
+type Tab = "home" | "check" | "learn" | "quiz" | "media" | "assess" | "about";
 
-const SHOP_URL = "https://souktree.ma";
+const SHOP_URL = "https://store.nesthive.ma";
 
 type AnalysisState =
   | { status: "idle" }
@@ -84,7 +85,8 @@ export function App() {
           </p>
         </header>
 
-        {tab === "home" ? <HomeScreen t={t} onOpen={setTab} /> : null}
+        {tab === "home" ? <HomeScreen t={t} lang={lang} onOpen={setTab} /> : null}
+        {tab === "assess" ? <AssessScreen lang={lang} /> : null}
         {tab === "check" ? (
           <CheckScreen
             t={t}
@@ -114,6 +116,7 @@ export function App() {
         <TabButton active={tab === "home"} icon="🏠" label={t.tabs.home} onClick={() => setTab("home")} />
         <TabButton active={tab === "check"} icon="🔍" label={t.tabs.check} onClick={() => setTab("check")} />
         <TabButton active={tab === "learn" || tab === "quiz"} icon="🎓" label={t.tabs.learn} onClick={() => setTab("learn")} />
+        <TabButton active={tab === "assess"} icon="🧭" label={siteText[lang].assessTile.title} onClick={() => setTab("assess")} />
         <TabButton active={tab === "about"} icon="ℹ️" label={t.tabs.about} onClick={() => setTab("about")} />
       </nav>
 
@@ -138,9 +141,11 @@ function TabButton(props: { active: boolean; icon: string; label: string; onClic
   );
 }
 
-function HomeScreen({ t, onOpen }: { t: UiText; onOpen: (tab: Tab) => void }) {
+function HomeScreen({ t, lang, onOpen }: { t: UiText; lang: Lang; onOpen: (tab: Tab) => void }) {
+  const web = !isNativeApp();
   const tiles: { key: Exclude<Tab, "home">; icon: string; tone: string }[] = [
     { key: "check", icon: "🔍", tone: "tone-teal" },
+    { key: "assess", icon: "🧭", tone: "tone-rose" },
     { key: "quiz", icon: "✅", tone: "tone-violet" },
     { key: "media", icon: "🎬", tone: "tone-orange" },
     { key: "learn", icon: "🎓", tone: "tone-green" },
@@ -149,13 +154,14 @@ function HomeScreen({ t, onOpen }: { t: UiText; onOpen: (tab: Tab) => void }) {
 
   return (
     <section className="home" aria-labelledby="home-title">
+      {web ? <Hero lang={lang} onGo={onOpen} /> : null}
       <div className="home-head">
-        <h2 id="home-title">{t.home.hello}</h2>
-        <p>{t.home.sub}</p>
+        <h2 id="home-title">{web ? siteText[lang].tilesTitle : t.home.hello}</h2>
+        {web ? null : <p>{t.home.sub}</p>}
       </div>
       <div className="tile-grid">
         {tiles.map((tile) => {
-          const copy = t.home.tiles[tile.key];
+          const copy = tile.key === "assess" ? siteText[lang].assessTile : t.home.tiles[tile.key as keyof UiText["home"]["tiles"]];
           return (
             <button key={tile.key} type="button" className={`tile ${tile.tone}`} onClick={() => onOpen(tile.key)}>
               <span className="tile-icon" aria-hidden="true">
@@ -175,6 +181,8 @@ function HomeScreen({ t, onOpen }: { t: UiText; onOpen: (tab: Tab) => void }) {
           <span className="tile-external">↗ {t.home.external}</span>
         </a>
       </div>
+      {web ? <FieldStory lang={lang} onGo={onOpen} /> : null}
+      {web ? <AppSoon lang={lang} /> : null}
     </section>
   );
 }
