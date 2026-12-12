@@ -177,7 +177,7 @@ export const ui: Record<Lang, UiText> = {
       limitsLabel: "حدود التحليل",
       scoreAria: "مؤشر المخاطر",
       scoreOf: "من 100",
-      emptyInput: "الصق رسالة أو منشوراً أولاً.",
+      emptyInput: "الصق رسالة أو رابطاً أولاً.",
       apiError: "تعذر إكمال التحليل حالياً. حاول مرة أخرى."
     },
     learn: {
@@ -292,7 +292,7 @@ export const ui: Record<Lang, UiText> = {
       limitsLabel: "Limites de l’analyse",
       scoreAria: "Indicateur de risque",
       scoreOf: "sur 100",
-      emptyInput: "Collez d’abord un message ou une publication.",
+      emptyInput: "Collez d’abord un message ou un lien.",
       apiError: "L’analyse est impossible pour le moment. Réessayez."
     },
     learn: {
