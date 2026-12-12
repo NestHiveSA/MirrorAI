@@ -110,3 +110,56 @@ describe("misleading content signals", () => {
     expect(result.risk_level).toBe("LOW");
   });
 });
+
+describe("coverage gaps found in live testing (risk-v0.2)", () => {
+  it("flags an Arabic account-suspension message with a look-alike bank link", () => {
+    const result = analyzeRequest({
+      input_type: "INPUT-MIXED",
+      content: "عزيزي الزبون، تم تعليق حسابك البنكي. المرجو تأكيد معلوماتك عبر الرابط خلال 24 ساعة",
+      url: "https://attijari-secure.com/login"
+    });
+
+    expect(result.risk_level).toBe("CRITICAL");
+    expect(result.signals.map((signal) => signal.signal_id)).toEqual(
+      expect.arrayContaining(["SIG-001", "SIG-003", "SIG-007", "SIG-010"])
+    );
+    expect(validateResultInvariants(result)).toEqual([]);
+  });
+
+  it("treats a prize plus a card-number request as high risk", () => {
+    const result = analyzeRequest({
+      input_type: "INPUT-TEXT",
+      content: "مبروك ربحت آيفون، أرسل رقم بطاقتك لاستلام الجائزة"
+    });
+
+    expect(result.risk_level === "HIGH" || result.risk_level === "CRITICAL").toBe(true);
+    expect(result.signals.map((signal) => signal.signal_id)).toEqual(expect.arrayContaining(["SIG-003", "SIG-005"]));
+  });
+
+  it("flags a look-alike institution domain submitted on its own", () => {
+    const result = analyzeRequest({ input_type: "INPUT-URL", url: "https://cihbank-ma.com" });
+
+    expect(result.signals.map((signal) => signal.signal_id)).toContain("SIG-007");
+    expect(result.risk_categories.map((category) => category.risk_id)).toContain("RISK-008");
+  });
+
+  it("does not report impersonation for an official domain or its subdomain", () => {
+    for (const url of ["https://www.attijariwafabank.com", "https://online.attijariwafabank.com", "https://www.cnss.ma"]) {
+      const result = analyzeRequest({ input_type: "INPUT-MIXED", content: "تفقد رصيدك", url });
+      expect(result.signals).toEqual([]);
+      expect(result.risk_score).toBeNull();
+    }
+  });
+
+  it("does not match short institution names inside unrelated domains", () => {
+    const result = analyzeRequest({ input_type: "INPUT-URL", url: "https://www.william-shop.com" });
+
+    expect(result.signals).toEqual([]);
+  });
+
+  it("does not score an ordinary appointment confirmation", () => {
+    const result = analyzeRequest({ input_type: "INPUT-TEXT", content: "المرجو تأكيد موعدك مع الطبيب غداً" });
+
+    expect(result.risk_score).toBeNull();
+  });
+});

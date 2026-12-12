@@ -45,7 +45,7 @@ export function App() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!content.trim()) {
+    if (!content.trim() && !url.trim()) {
       setState({ status: "error", message: t.check.emptyInput });
       return;
     }

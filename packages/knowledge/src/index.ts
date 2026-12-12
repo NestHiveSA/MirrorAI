@@ -32,3 +32,28 @@ export const recommendationLevels = [
   "ESCALATE"
 ] as const;
 
+
+// Official websites of institutions often impersonated in Moroccan scams.
+// A host matching `domains` (or a subdomain) is treated as official; a host that
+// contains a `hostTokens` label but is not official is treated as a look-alike.
+export type OfficialInstitution = {
+  name: string;
+  domains: readonly string[];
+  hostTokens: readonly string[];
+};
+
+export const officialInstitutions: readonly OfficialInstitution[] = [
+  { name: "Attijariwafa bank", domains: ["attijariwafabank.com", "attijarinet.ma", "attijariwafa.com"], hostTokens: ["attijari", "attijariwafa", "attijariwafabank"] },
+  { name: "CIH Bank", domains: ["cihbank.ma"], hostTokens: ["cih", "cihbank"] },
+  { name: "Bank of Africa", domains: ["bankofafrica.ma"], hostTokens: ["bankofafrica", "bmce"] },
+  { name: "Banque Populaire", domains: ["groupebcp.com", "chaabinet.ma", "chaabipay.ma"], hostTokens: ["chaabi", "bcp", "banquepopulaire"] },
+  { name: "Barid Al-Maghrib / Al Barid Bank", domains: ["barid.ma", "poste.ma", "albaridbank.ma", "amana.ma"], hostTokens: ["barid", "albarid", "amana", "poste"] },
+  { name: "Maroc Telecom", domains: ["iam.ma", "maroctelecom.ma"], hostTokens: ["iam", "maroctelecom"] },
+  { name: "inwi", domains: ["inwi.ma"], hostTokens: ["inwi"] },
+  { name: "CNSS", domains: ["cnss.ma"], hostTokens: ["cnss"] },
+  { name: "DGI (impôts)", domains: ["tax.gov.ma"], hostTokens: ["dgi", "impots"] },
+  { name: "Douane", domains: ["douane.gov.ma"], hostTokens: ["douane"] },
+  { name: "Jumia", domains: ["jumia.ma", "jumia.com"], hostTokens: ["jumia"] },
+  { name: "Wafacash", domains: ["wafacash.com"], hostTokens: ["wafacash"] },
+  { name: "Cash Plus", domains: ["cashplus.ma"], hostTokens: ["cashplus"] }
+];

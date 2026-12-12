@@ -1,4 +1,4 @@
-import { riskCategories } from "@mirrorai/knowledge";
+import { officialInstitutions, riskCategories } from "@mirrorai/knowledge";
 import {
   AnalysisResultSchema,
   type AnalysisRequest,
@@ -9,16 +9,18 @@ import {
   type RiskLevel
 } from "@mirrorai/shared";
 
-export const RISK_ENGINE_VERSION = "risk-v0.1-foundation";
+export const RISK_ENGINE_VERSION = "risk-v0.2-coverage";
 
 const directRequestPattern =
-  /(send|share|provide|confirm|update|verify|click|pay|transfer|reply|enter|open|download|submit|أرسل|شارك|زود|أكد|حدّث|حدث|اضغط|انقر|ادفع|حوّل|حول|أدخل|افتح|نزّل|حمل|قم|صيفط|سيفط|صافط|عطيني|عطيه|عطينا|دخّل|كليكي|كليك|ضغط|خلّص|خلص|حوّل ليا|envoie|envoyez|partagez|cliquez|clique|appuyez|payez|réglez|confirmez|saisissez|entrez|communiquez|transférez|veuillez|\bsift\b|\bsifet\b|\b3tini\b|\bdkhel\b|\bkhlass\b|\bcliki\b)/i;
+  /(send|share|provide|confirm|update|verify|click|pay|transfer|reply|enter|open|download|submit|أرسل|شارك|زود|أكد|حدّث|حدث|اضغط|انقر|ادفع|حوّل|حول|أدخل|افتح|نزّل|حمل|قم|تأكيد|تحديث|المرجو|يرجى|الرجاء|صيفط|سيفط|صافط|عطيني|عطيه|عطينا|دخّل|كليكي|كليك|ضغط|خلّص|خلص|حوّل ليا|envoie|envoyez|partagez|cliquez|clique|appuyez|payez|réglez|confirmez|saisissez|entrez|communiquez|transférez|veuillez|\bsift\b|\bsifet\b|\b3tini\b|\bdkhel\b|\bkhlass\b|\bcliki\b)/i;
 
 const protectiveContextPattern =
   /(do not|don't|never share|security warning|awareness|avoid|احذر|تحذير|تنبيه|لا تشارك|لا ترسل|لا تضغط|لا تحول|لا تحوّل|لا تدخل|لا تُدخل|نصيحة أمنية|ما تصيفطش|ماتصيفطش|ما تعطيش|ماتعطيش|ما تضغطش|ماتضغطش|ما تكليكيش|رد البال|ردو البال|ne (partagez|communiquez|donnez|envoyez|cliquez) jamais|ne jamais (partager|communiquer|donner|cliquer)|n'envoyez jamais|ne cliquez pas|conseil de sécurité|alerte de sécurité)/i;
 
 type RuleDefinition = {
   signal: Omit<DetectedSignal, "evidence">;
+  // Match the message text only: a name that appears only inside a URL is judged by the URL checks.
+  contentOnly?: boolean;
   evidence: string;
   patterns: RegExp[];
   categoryIds: RiskCategoryId[];
@@ -38,7 +40,7 @@ const textRules: RuleDefinition[] = [
       explanation: "Urgency reduces the user's time to verify a risky request."
     },
     evidence: "Urgent or deadline-driven language was detected.",
-    patterns: [/urgent|immediately|right now|asap|expire|suspend|last chance/i, /عاجل|فورًا|فورا|الآن|حالًا|خلال ساعة|سيتم إيقاف|سينتهي/i, /دغيا|دابا دابا|ف الحين|فالحين|قبل ما يفوت|غادي يتوقف|غيتوقف|غادي يتسد|غيتسد|غادي يتبلوكا|غيتبلوكا/i, /immédiatement|maintenant|dans les 24 ?h|dernier délai|dernière chance|sera (suspendu|bloqué|désactivé|fermé)|\bdghya\b|daba daba/i],
+    patterns: [/urgent|immediately|right now|asap|expire|suspend|last chance/i, /عاجل|فورًا|فورا|الآن|حالًا|خلال ساعة|خلال \d+ ?(ساعة|ساعات|دقيقة|دقائق|يوم|أيام)|في أقرب وقت|سيتم إيقاف|سيتم تعليق|سيتم توقيف|سينتهي/i, /دغيا|دابا دابا|ف الحين|فالحين|قبل ما يفوت|غادي يتوقف|غيتوقف|غادي يتسد|غيتسد|غادي يتبلوكا|غيتبلوكا/i, /immédiatement|maintenant|dans les 24 ?h|dernier délai|dernière chance|sera (suspendu|bloqué|désactivé|fermé)|\bdghya\b|daba daba/i],
     categoryIds: ["RISK-005", "RISK-004"]
   },
   {
@@ -50,7 +52,7 @@ const textRules: RuleDefinition[] = [
       explanation: "Requests for sensitive personal or account data can expose the user to fraud or takeover."
     },
     evidence: "A request for sensitive information was detected.",
-    patterns: [/national id|id number|bank account|card number|cvv|personal information/i, /رقم الهوية|معلومات شخصية|رقم الحساب|رقم البطاقة|الرقم السري/i, /لاكارط|الكود السري|لاكارط ناسيونال|المعلومات ديالك|رقم الكارط/i, /numéro de (carte|compte)|code secret|coordonnées bancaires|informations personnelles|\brib\b|\bcin\b|date d.expiration/i],
+    patterns: [/national id|id number|bank account|card number|cvv|personal information/i, /رقم الهوية|معلومات شخصية|رقم الحساب|رقم البطاقة|الرقم السري|رقم بطاقتك|رقم حسابك|معلوماتك|بياناتك|معلومات حسابك|معلومات بطاقتك|بطاقتك البنكية|البطاقة الوطنية|تاريخ الانتهاء/i, /لاكارط|الكود السري|لاكارط ناسيونال|المعلومات ديالك|رقم الكارط/i, /numéro de (carte|compte)|code secret|coordonnées bancaires|informations personnelles|\brib\b|\bcin\b|date d.expiration/i],
     categoryIds: ["RISK-006", "RISK-001"],
     requiresDirectRequest: true,
     skipInProtectiveContext: true
@@ -93,6 +95,7 @@ const textRules: RuleDefinition[] = [
     evidence: "The message claims to represent a trusted institution or support team.",
     patterns: [/bank|support team|security team|official account|government|delivery company/i, /البنك|خدمة العملاء|الدعم الفني|فريق الأمان|جهة حكومية|شركة الشحن/i, /التجاري وفا|البنك الشعبي|بريد المغرب|بريد بنك|أمانة|اتصالات المغرب|إنوي|انوي|أورونج|الضرائب|الضمان الاجتماعي|الجمارك|جوميا|البانكة/i, /banque|service client|la poste|barid|amana|attijari|bank of africa|bmce|\bcih\b|maroc telecom|\biam\b|inwi|orange maroc|\bcnss\b|\bdgi\b|impôts|douane|jumia/i],
     categoryIds: ["RISK-003", "RISK-004"],
+    contentOnly: true,
     skipInProtectiveContext: true
   },
   {
@@ -117,7 +120,7 @@ const textRules: RuleDefinition[] = [
       explanation: "Fear or panic language is often used to push quick decisions."
     },
     evidence: "Fear-driven or emotionally pressuring language was detected.",
-    patterns: [/your account will be closed|legal action|final notice|breach/i, /سيتم إغلاق حسابك|إجراء قانوني|إنذار نهائي|اختراق/i, /غادي يتسد ليك|غيتسد ليك|الحساب ديالك غي|بلوكاج|غادي تخلص غرامة/i, /votre compte (sera|a été) (fermé|bloqué|suspendu)|poursuites|dernier avertissement|amende|piraté/i],
+    patterns: [/your account will be closed|legal action|final notice|breach/i, /سيتم إغلاق حسابك|إجراء قانوني|إنذار نهائي|اختراق|تم تعليق حسابك|تعليق حسابك|تجميد حسابك|توقيف حسابك|حسابك موقوف|حسابك معلق/i, /غادي يتسد ليك|غيتسد ليك|الحساب ديالك غي|بلوكاج|غادي تخلص غرامة/i, /votre compte (sera|a été) (fermé|bloqué|suspendu)|poursuites|dernier avertissement|amende|piraté/i],
     categoryIds: ["RISK-010", "RISK-004"]
   },
   {
@@ -240,7 +243,9 @@ export function analyzeRequest(request: AnalysisRequest): AnalysisResult {
   const protectiveContext = protectiveContextPattern.test(normalizedText);
   const directRequest = directRequestPattern.test(normalizedText);
   const urlSignals = [request.url, ...extractUrlsFromText(request.content)].flatMap((url) => detectUrlSignals(url));
-  const textSignals = protectiveContext && !directRequest ? [] : detectTextSignals(normalizedText, directRequest, protectiveContext);
+  const contentText = (request.content ?? "").toLowerCase().replace(/https?:\/\/\S+/g, " ");
+  const textSignals =
+    protectiveContext && !directRequest ? [] : detectTextSignals(normalizedText, contentText, directRequest, protectiveContext);
   const signals = dedupeSignals([...textSignals, ...urlSignals]);
   const riskScore = signals.length > 0 ? computeRiskScore(signals) : null;
   const riskLevel = riskScore === null ? null : deriveRiskLevel(riskScore);
@@ -284,6 +289,7 @@ function buildNormalizedText(request: AnalysisRequest): string {
 
 function detectTextSignals(
   normalizedText: string,
+  contentText: string,
   directRequest: boolean,
   protectiveContext: boolean
 ): DetectedSignal[] {
@@ -298,7 +304,9 @@ function detectTextSignals(
       continue;
     }
 
-    if (!rule.patterns.some((pattern) => pattern.test(normalizedText))) {
+    const target = rule.contentOnly ? contentText : normalizedText;
+
+    if (!rule.patterns.some((pattern) => pattern.test(target))) {
       continue;
     }
 
@@ -337,7 +345,26 @@ function detectUrlSignals(urlValue: string | undefined): DetectedSignal[] {
     return [];
   }
 
-  const hostname = parsedUrl.hostname.toLowerCase();
+  const hostname = parsedUrl.hostname.toLowerCase().replace(/^www\./, "");
+
+  if (isOfficialHost(hostname)) {
+    return [];
+  }
+
+  const lookalike = findImpersonatedInstitution(hostname);
+
+  if (lookalike) {
+    return [
+      {
+        signal_id: "SIG-007",
+        severity: 5,
+        confidence: "HIGH",
+        evidence: `The link uses the name of ${lookalike} on a domain that is not its official website.`,
+        source: "RULE",
+        explanation: "Look-alike domains borrow a trusted name so that a fake page looks official."
+      }
+    ];
+  }
   const shortened = /^(bit\.ly|tinyurl\.com|t\.co|goo\.gl|rb\.gy)$/.test(hostname);
   const ipAddress = /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname);
   const suspiciousTerms = /(login|verify|secure|update|account|wallet|bonus|gift|livraison|colis|paiement|payment|confirm)/.test(hostname + parsedUrl.pathname.toLowerCase());
@@ -357,6 +384,28 @@ function detectUrlSignals(urlValue: string | undefined): DetectedSignal[] {
       explanation: "Suspicious URL structure can hide the final destination and is commonly used in phishing flows."
     }
   ];
+}
+
+function isOfficialHost(hostname: string): boolean {
+  return officialInstitutions.some((institution) =>
+    institution.domains.some((domain) => hostname === domain || hostname.endsWith(`.${domain}`))
+  );
+}
+
+function findImpersonatedInstitution(hostname: string): string | null {
+  const labels = hostname.split(/[.-]/).filter(Boolean);
+
+  for (const institution of officialInstitutions) {
+    const matches = institution.hostTokens.some((token) =>
+      labels.some((label) => label === token || (token.length >= 5 && label.startsWith(token)) || label === `${token}bank`)
+    );
+
+    if (matches) {
+      return institution.name;
+    }
+  }
+
+  return null;
 }
 
 function dedupeSignals(signals: DetectedSignal[]): DetectedSignal[] {
@@ -391,6 +440,10 @@ function computeRiskScore(signals: DetectedSignal[]): number {
 
   if (signalIds.has("SIG-004") && signalIds.has("SIG-001")) {
     score += 10;
+  }
+
+  if (signalIds.has("SIG-005") && signalIds.has("SIG-003")) {
+    score += 15;
   }
 
   if (signalIds.has("SIG-005") && (signalIds.has("SIG-007") || signalIds.has("SIG-017"))) {
