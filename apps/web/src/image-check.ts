@@ -112,11 +112,13 @@ export function verificationSteps(text: string, result: AnalysisResult | null, l
   }
 
   for (const institution of mentioned.slice(0, 3)) {
+    const domain = institution.domains[0];
+    if (!domain) continue;
     list.push({
-      id: `official-${institution.domains[0]}`,
+      id: `official-${domain}`,
       text: copy.official(institution.name),
-      url: `https://${institution.domains[0]}`,
-      linkLabel: institution.domains[0]
+      url: `https://${domain}`,
+      linkLabel: domain
     });
   }
 
