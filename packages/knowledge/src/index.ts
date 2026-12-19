@@ -21,7 +21,10 @@ export const signalCatalog = [
   { signal_id: "SIG-020", name: "Unverified Attribution" },
   { signal_id: "SIG-021", name: "Viral Sharing Pressure" },
   { signal_id: "SIG-022", name: "Sensational Language" },
-  { signal_id: "SIG-023", name: "Unsupported Certainty" }
+  { signal_id: "SIG-023", name: "Unsupported Certainty" },
+  { signal_id: "SIG-024", name: "Job Offer Upfront Fee" },
+  { signal_id: "SIG-025", name: "Guaranteed Visa or Job Abroad" },
+  { signal_id: "SIG-026", name: "Job Offer WhatsApp-Only Contact" }
 ] as const;
 
 export const recommendationLevels = [
