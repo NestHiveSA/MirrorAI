@@ -2,6 +2,7 @@ import { type FormEvent, useEffect, useState } from "react";
 import type { AnalysisResult } from "@mirrorai/shared";
 import { analyze } from "./analyze";
 import { buildRequestBody } from "./request";
+import { ImageTooLargeError, extractTextFromImage, verificationSteps } from "./image-check";
 import { LIMITS, SCORE_MEANING, actionsFor, copyForSignal, levelClassName, levelLabel, summaryFor } from "./copy";
 import { type Lang, type UiText, dirFor, readStoredLang, storeLang, ui } from "./i18n";
 import { lessons, quiz, scoreLevel } from "./learn";
@@ -17,12 +18,19 @@ type AnalysisState =
   | { status: "success"; result: AnalysisResult }
   | { status: "error"; message: string };
 
+type ImageState =
+  | { status: "idle" }
+  | { status: "reading"; percent: number }
+  | { status: "done" }
+  | { status: "error"; message: string };
+
 export function App() {
   const [lang, setLang] = useState<Lang>(readStoredLang);
   const [tab, setTab] = useState<Tab>("home");
   const [content, setContent] = useState("");
   const [url, setUrl] = useState("");
   const [state, setState] = useState<AnalysisState>({ status: "idle" });
+  const [imageState, setImageState] = useState<ImageState>({ status: "idle" });
   const t = ui[lang];
 
   useEffect(() => {
@@ -59,10 +67,27 @@ export function App() {
     }
   }
 
+  async function handleImage(file: File) {
+    setState({ status: "idle" });
+    setImageState({ status: "reading", percent: 0 });
+
+    try {
+      const text = await extractTextFromImage(file, (percent) => setImageState({ status: "reading", percent }));
+      setContent(text);
+      setImageState({ status: "done" });
+    } catch (error) {
+      setImageState({
+        status: "error",
+        message: error instanceof ImageTooLargeError ? t.check.imageTooLarge : t.check.imageError
+      });
+    }
+  }
+
   function clearAll() {
     setContent("");
     setUrl("");
     setState({ status: "idle" });
+    setImageState({ status: "idle" });
   }
 
   return (
@@ -94,6 +119,10 @@ export function App() {
             content={content}
             url={url}
             state={state}
+            imageState={imageState}
+            onImage={(file) => {
+              void handleImage(file);
+            }}
             onContent={setContent}
             onUrl={setUrl}
             onSubmit={(event) => {
@@ -228,6 +257,8 @@ type CheckProps = {
   content: string;
   url: string;
   state: AnalysisState;
+  imageState: ImageState;
+  onImage: (file: File) => void;
   onContent: (value: string) => void;
   onUrl: (value: string) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
@@ -235,8 +266,9 @@ type CheckProps = {
   onClear: () => void;
 };
 
-function CheckScreen({ t, lang, content, url, state, onContent, onUrl, onSubmit, onExample, onClear }: CheckProps) {
+function CheckScreen({ t, lang, content, url, state, imageState, onImage, onContent, onUrl, onSubmit, onExample, onClear }: CheckProps) {
   const result = state.status === "success" ? state.result : null;
+  const checkSteps = result ? verificationSteps(content, result, lang) : [];
 
   return (
     <>
@@ -250,6 +282,32 @@ function CheckScreen({ t, lang, content, url, state, onContent, onUrl, onSubmit,
         </div>
 
         <form className="analysis-form" onSubmit={onSubmit}>
+          <div className="image-input">
+            <label htmlFor="image-input" className="ghost-button image-button">
+              {t.check.imageLabel}
+            </label>
+            <input
+              id="image-input"
+              type="file"
+              accept="image/*"
+              className="visually-hidden"
+              disabled={imageState.status === "reading"}
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) onImage(file);
+              }}
+            />
+            <p className="field-note">{t.check.imageHint}</p>
+            {imageState.status === "reading" ? (
+              <p className="field-note" role="status">
+                {t.check.imageReading} {imageState.percent > 0 ? `${imageState.percent}%` : ""}
+              </p>
+            ) : null}
+            {imageState.status === "done" ? <p className="field-note" role="status">{t.check.imageDone}</p> : null}
+            {imageState.status === "error" ? <p className="error-banner">{imageState.message}</p> : null}
+          </div>
+
           <label htmlFor="content-input">{t.check.contentLabel}</label>
           <textarea
             id="content-input"
@@ -339,6 +397,27 @@ function CheckScreen({ t, lang, content, url, state, onContent, onUrl, onSubmit,
                 ))}
               </ul>
             </article>
+
+            {checkSteps.length > 0 ? (
+              <article className="result-card full-width">
+                <span className="card-label">{t.check.verifyLabel}</span>
+                <ul className="action-list">
+                  {checkSteps.map((step) => (
+                    <li key={step.id}>
+                      {step.text}
+                      {step.url ? (
+                        <>
+                          {" "}
+                          <a href={step.url} target="_blank" rel="noopener noreferrer" dir="ltr">
+                            {step.linkLabel}
+                          </a>
+                        </>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ) : null}
 
             <article className="result-card full-width">
               <span className="card-label">{t.check.limitsLabel}</span>

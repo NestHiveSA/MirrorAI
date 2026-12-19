@@ -1056,3 +1056,7 @@ textarea {
 }
 .result-sheet .helper-row { margin-top: 14px; }
 .result-sheet .field-note { margin-top: 10px; }
+
+.image-input { display: grid; gap: 6px; margin-bottom: 14px; }
+.image-button { display: inline-flex; justify-content: center; cursor: pointer; text-align: center; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
