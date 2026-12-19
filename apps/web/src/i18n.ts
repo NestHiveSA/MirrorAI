@@ -74,6 +74,13 @@ export type UiText = {
     scoreOf: string;
     emptyInput: string;
     apiError: string;
+    imageLabel: string;
+    imageHint: string;
+    imageReading: string;
+    imageDone: string;
+    imageError: string;
+    imageTooLarge: string;
+    verifyLabel: string;
   };
   learn: {
     intro: string;
@@ -178,7 +185,14 @@ export const ui: Record<Lang, UiText> = {
       scoreAria: "مؤشر المخاطر",
       scoreOf: "من 100",
       emptyInput: "الصق رسالة أو رابطاً أولاً.",
-      apiError: "تعذر إكمال التحليل حالياً. حاول مرة أخرى."
+      apiError: "تعذر إكمال التحليل حالياً. حاول مرة أخرى.",
+      imageLabel: "📷 ارفع صورة إعلان أو عرض عمل أو خبر",
+      imageHint: "نقرأ النص من الصورة داخل جهازك فقط، والصورة لا تُرسل إلى أي خادم.",
+      imageReading: "جارٍ قراءة النص من الصورة…",
+      imageDone: "هذا النص الذي قرأناه من الصورة. راجعه وصحّح ما يلزم، ثم اضغط «تحقّق».",
+      imageError: "تعذرت قراءة الصورة. تأكد من اتصالك بالإنترنت، أو انسخ النص يدوياً.",
+      imageTooLarge: "الصورة كبيرة جداً. اختر صورة أقل من 8 ميغابايت.",
+      verifyLabel: "كيف تتحقق بنفسك"
     },
     learn: {
       intro: "أغلب حيل الاحتيال تتكرر. حين تعرفها، تكتشفها في ثوانٍ.",
@@ -293,7 +307,14 @@ export const ui: Record<Lang, UiText> = {
       scoreAria: "Indicateur de risque",
       scoreOf: "sur 100",
       emptyInput: "Collez d’abord un message ou un lien.",
-      apiError: "L’analyse est impossible pour le moment. Réessayez."
+      apiError: "L’analyse est impossible pour le moment. Réessayez.",
+      imageLabel: "📷 Importer la photo d’une annonce, d’une offre d’emploi ou d’une info",
+      imageHint: "Le texte est lu sur votre appareil uniquement : l’image n’est envoyée à aucun serveur.",
+      imageReading: "Lecture du texte de l’image…",
+      imageDone: "Voici le texte lu dans l’image. Relisez-le et corrigez-le si besoin, puis appuyez sur « Vérifier ».",
+      imageError: "Impossible de lire l’image. Vérifiez votre connexion, ou copiez le texte à la main.",
+      imageTooLarge: "L’image est trop lourde. Choisissez une image de moins de 8 Mo.",
+      verifyLabel: "Comment vérifier vous-même"
     },
     learn: {
       intro: "La plupart des arnaques se répètent. Quand on les connaît, on les repère en quelques secondes.",
