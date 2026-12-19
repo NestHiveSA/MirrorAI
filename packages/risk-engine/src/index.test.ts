@@ -163,3 +163,43 @@ describe("coverage gaps found in live testing (risk-v0.2)", () => {
     expect(result.risk_score).toBeNull();
   });
 });
+
+describe("recruitment scam signals", () => {
+  const scamCases: Array<[string, string, string[]]> = [
+    ["Darija job ad asking for a registration fee", "إعلان عن توظيف عمال فالمنجم، خلص 300 درهم ديال التسجيل وصيفط البطاقة الوطنية على الواتساب", ["SIG-024", "SIG-026"]],
+    ["job abroad with a guaranteed visa and a file fee", "فرصة عمل فكندا: عقد عمل في كندا مع فيزا مضمونة، رسوم الملف 2000 درهم، تواصل واتساب", ["SIG-024", "SIG-025"]],
+    ["French job ad with a file fee", "Offre d'emploi agent de sécurité, frais de dossier 500 DH, contact WhatsApp", ["SIG-024", "SIG-026"]]
+  ];
+
+  it.each(scamCases)("flags %s", (_label, content, expectedSignals) => {
+    const result = analyzeRequest({ input_type: "INPUT-TEXT", content });
+
+    expect(result.risk_level === "HIGH" || result.risk_level === "CRITICAL").toBe(true);
+    expect(result.signals.map((signal) => signal.signal_id)).toEqual(expect.arrayContaining(expectedSignals));
+    expect(validateResultInvariants(result)).toEqual([]);
+  });
+
+  it("does not treat a stated salary as a fee", () => {
+    const result = analyzeRequest({ input_type: "INPUT-TEXT", content: "فرصة عمل في شركة، الأجر 5000 درهم شهريا" });
+
+    expect(result.signals.map((signal) => signal.signal_id)).not.toContain("SIG-024");
+  });
+
+  it("keeps parcel fee scams on the existing payment rule, not the job rule", () => {
+    const result = analyzeRequest({
+      input_type: "INPUT-TEXT",
+      content: "Votre colis Amana est bloqué, payez 12 DH de frais: http://amana-livraison.top"
+    });
+
+    expect(result.signals.map((signal) => signal.signal_id)).not.toContain("SIG-024");
+  });
+
+  it("does not score awareness content that warns about recruitment fees", () => {
+    const result = analyzeRequest({
+      input_type: "INPUT-TEXT",
+      content: "رد البال: المشغّل الحقيقي ما كيطلبش منك الفلوس، ما تخلّصش رسوم التسجيل فإعلان توظيف"
+    });
+
+    expect(result.signals).toEqual([]);
+  });
+});

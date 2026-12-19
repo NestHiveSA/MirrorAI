@@ -9,10 +9,15 @@ import {
   type RiskLevel
 } from "@mirrorai/shared";
 
-export const RISK_ENGINE_VERSION = "risk-v0.2-coverage";
+export const RISK_ENGINE_VERSION = "risk-v0.3-job-offers";
 
 const directRequestPattern =
   /(send|share|provide|confirm|update|verify|click|pay|transfer|reply|enter|open|download|submit|أرسل|شارك|زود|أكد|حدّث|حدث|اضغط|انقر|ادفع|حوّل|حول|أدخل|افتح|نزّل|حمل|قم|تأكيد|تحديث|المرجو|يرجى|الرجاء|صيفط|سيفط|صافط|عطيني|عطيه|عطينا|دخّل|كليكي|كليك|ضغط|خلّص|خلص|حوّل ليا|envoie|envoyez|partagez|cliquez|clique|appuyez|payez|réglez|confirmez|saisissez|entrez|communiquez|transférez|veuillez|\bsift\b|\bsifet\b|\b3tini\b|\bdkhel\b|\bkhlass\b|\bcliki\b)/i;
+
+// Job-offer context: used to scope recruitment-scam rules so that fee or visa
+// wording elsewhere (parcels, banks) is judged by the existing rules instead.
+const jobOfferContextPattern =
+  /(توظيف|وظيفة|وظائف|فرصة عمل|فرص عمل|فرص شغل|عقد عمل|عقد شغل|عروض عمل|مطلوب (عمال|عاملات|موظفين|موظفات|سائق|سائقين|حراس|حارس)|نقلبو على (خدامين|عمال)|خدامين|recrutement|recrute|offre d.emploi|offres d.emploi|contrat de travail|embauche|poste à pourvoir|job offer|we are hiring|hiring now|vacanc(y|ies)|work contract|work permit)/i;
 
 const protectiveContextPattern =
   /(do not|don't|never share|security warning|awareness|avoid|احذر|تحذير|تنبيه|لا تشارك|لا ترسل|لا تضغط|لا تحول|لا تحوّل|لا تدخل|لا تُدخل|نصيحة أمنية|ما تصيفطش|ماتصيفطش|ما تعطيش|ماتعطيش|ما تضغطش|ماتضغطش|ما تكليكيش|رد البال|ردو البال|ne (partagez|communiquez|donnez|envoyez|cliquez) jamais|ne jamais (partager|communiquer|donner|cliquer)|n'envoyez jamais|ne cliquez pas|conseil de sécurité|alerte de sécurité)/i;
@@ -24,6 +29,8 @@ type RuleDefinition = {
   evidence: string;
   patterns: RegExp[];
   categoryIds: RiskCategoryId[];
+  // At least one of these must also match before the rule fires.
+  requiresContext?: RegExp;
   requiresDirectRequest?: boolean;
   skipInProtectiveContext?: boolean;
 };
@@ -199,6 +206,56 @@ const textRules: RuleDefinition[] = [
     evidence: "The content claims absolute certainty without a verifiable source.",
     patterns: [/100% (true|confirmed)|no doubt|undeniable/i, /مؤكد ?100%|مؤكد بنسبة ?100%|الخبر مؤكد|بدون شك|لا شك|الحقيقة المطلقة|لا يمكن إنكار|ثبت نهائي(اً|ا|ًا)?|مضمونة 100|مية فالمية/i, /(vrai|confirmé|garanti) (à )?100 ?%|sans aucun doute|c'est prouvé/i],
     categoryIds: ["RISK-011"]
+  },
+  {
+    signal: {
+      signal_id: "SIG-024",
+      severity: 5,
+      confidence: "MEDIUM",
+      source: "RULE",
+      explanation: "Asking job seekers to pay before they start work is a hallmark of recruitment scams; genuine employers pay their staff, not the reverse."
+    },
+    evidence: "A job offer asks the applicant to pay a registration, file, training, medical, transport or visa fee.",
+    patterns: [
+      /(رسوم|واجبات?|واجب|مصاريف|ثمن|تمن)\s*(ال)?(تسجيل|ملف|تكوين|تدريب|فحص|تأشيرة|فيزا|نقل|عقد|طلب)/i,
+      /(خلّص|خلص|ادفع|دفع|أدِّ|أد)[^.\n]{0,30}(التسجيل|الملف|التكوين|الفحص|الفيزا|التأشيرة|الضمانة)/i,
+      /ضمانة مالية|كوسيون|\bcaution\b|frais (d.inscription|de dossier|de formation|de visa|médicaux|de traitement)/i,
+      /(registration|processing|training|application|visa) fee|refundable deposit/i
+    ],
+    categoryIds: ["RISK-002", "RISK-007"],
+    requiresContext: jobOfferContextPattern,
+    skipInProtectiveContext: true
+  },
+  {
+    signal: {
+      signal_id: "SIG-025",
+      severity: 4,
+      confidence: "MEDIUM",
+      source: "RULE",
+      explanation: "No recruiter can guarantee a visa or a job abroad; such promises are used to collect fees and documents."
+    },
+    evidence: "The content promises a guaranteed visa, work permit, or job contract abroad.",
+    patterns: [
+      /(فيزا|تأشيرة|الفيزا|التأشيرة)\s*(مضمونة|مضمون|100)/i,
+      /عقد (عمل|شغل|خدمة) (في|ف|بـ?|فـ)\s*(كندا|أوروبا|اوروبا|إسبانيا|اسبانيا|فرنسا|إيطاليا|ايطاليا|ألمانيا|المانيا|الخليج|السعودية|قطر|الإمارات|الامارات|أمريكا|امريكا)/i,
+      /visa garanti|garantie? de visa|contrat de travail (au|en) (canada|espagne|france|italie|allemagne|europe)|guaranteed (visa|work permit|job abroad)/i
+    ],
+    categoryIds: ["RISK-009", "RISK-002"],
+    skipInProtectiveContext: true
+  },
+  {
+    signal: {
+      signal_id: "SIG-026",
+      severity: 2,
+      confidence: "LOW",
+      source: "RULE",
+      explanation: "A job offer whose only contact is a WhatsApp or phone number, with no verifiable company details, cannot be checked before you share personal documents."
+    },
+    evidence: "The job offer gives a WhatsApp contact as its main channel.",
+    patterns: [/واتساب|واتس اب|الواتس|whatsapp|wa\.me\//i],
+    categoryIds: ["RISK-002", "RISK-004"],
+    requiresContext: jobOfferContextPattern,
+    skipInProtectiveContext: true
   }
 ];
 
@@ -305,6 +362,10 @@ function detectTextSignals(
     }
 
     const target = rule.contentOnly ? contentText : normalizedText;
+
+    if (rule.requiresContext && !rule.requiresContext.test(target)) {
+      continue;
+    }
 
     if (!rule.patterns.some((pattern) => pattern.test(target))) {
       continue;
@@ -448,6 +509,10 @@ function computeRiskScore(signals: DetectedSignal[]): number {
 
   if (signalIds.has("SIG-005") && (signalIds.has("SIG-007") || signalIds.has("SIG-017"))) {
     score += 8;
+  }
+
+  if (signalIds.has("SIG-024") && (signalIds.has("SIG-025") || signalIds.has("SIG-026"))) {
+    score += 12;
   }
 
   return Math.min(score, 100);

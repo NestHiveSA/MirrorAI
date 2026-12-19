@@ -84,6 +84,21 @@ export const signalCopy: Record<string, SignalCopy> = {
     title: "يقين بدون دليل",
     description: "النص يدّعي يقيناً مطلقاً دون مصدر واضح.",
     tip: "اسأل: من قال هذا؟ وأين الدليل؟"
+  },
+  "SIG-024": {
+    title: "عرض عمل يطلب منك الدفع",
+    description: "إعلان التوظيف يطلب رسوماً للتسجيل أو الملف أو التكوين أو الفحص أو التأشيرة قبل أن تبدأ العمل.",
+    tip: "المشغّل الحقيقي لا يطلب منك المال. لا تدفع أي رسوم قبل أن تتأكد من الشركة وسجلها التجاري."
+  },
+  "SIG-025": {
+    title: "تأشيرة أو عمل في الخارج «مضمون»",
+    description: "الإعلان يعد بتأشيرة أو عقد عمل في الخارج مضمون، ولا أحد يستطيع ضمان ذلك.",
+    tip: "ابحث عن عروض العمل في الخارج عبر ANAPEC أو الوكالات المرخّصة فقط، ولا ترسل جواز سفرك لمجهول."
+  },
+  "SIG-026": {
+    title: "تواصل عبر واتساب فقط",
+    description: "عرض العمل لا يذكر عنواناً أو موقعاً للشركة، والوسيلة الوحيدة للتواصل رقم واتساب.",
+    tip: "اطلب اسم الشركة الكامل ورقم سجلها التجاري (RC أو ICE)، وتحقق منه قبل أن ترسل وثائقك."
   }
 };
 
@@ -162,6 +177,21 @@ export const signalCopyFr: Record<string, SignalCopy> = {
     title: "Certitude sans preuve",
     description: "Le texte affirme une certitude absolue sans source claire.",
     tip: "Demandez-vous : qui l’a dit ? Où est la preuve ?"
+  },
+  "SIG-024": {
+    title: "Offre d’emploi qui demande de payer",
+    description: "L’annonce demande des frais d’inscription, de dossier, de formation, de visite médicale ou de visa avant de commencer.",
+    tip: "Un vrai employeur ne vous demande pas d’argent. Ne payez rien avant d’avoir vérifié l’entreprise et son registre de commerce."
+  },
+  "SIG-025": {
+    title: "Visa ou emploi à l’étranger « garanti »",
+    description: "L’annonce promet un visa ou un contrat à l’étranger garanti, ce que personne ne peut garantir.",
+    tip: "Passez uniquement par l’ANAPEC ou une agence agréée, et n’envoyez pas votre passeport à un inconnu."
+  },
+  "SIG-026": {
+    title: "Contact uniquement par WhatsApp",
+    description: "L’offre ne donne ni adresse ni site de l’entreprise : le seul contact est un numéro WhatsApp.",
+    tip: "Demandez le nom complet de l’entreprise et son numéro RC ou ICE, et vérifiez-le avant d’envoyer vos documents."
   }
 };
 
