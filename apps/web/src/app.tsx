@@ -6,9 +6,10 @@ import { ImageTooLargeError, extractTextFromImage, verificationSteps } from "./i
 import { LIMITS, SCORE_MEANING, actionsFor, copyForSignal, levelClassName, levelLabel, summaryFor } from "./copy";
 import { type Lang, type UiText, dirFor, readStoredLang, storeLang, ui } from "./i18n";
 import { lessons, quiz, scoreLevel } from "./learn";
+import { ShieldScreen } from "./shield-screen";
 import { AppSoon, AssessScreen, FieldStory, Hero, isNativeApp, siteText } from "./site";
 
-type Tab = "home" | "check" | "learn" | "quiz" | "media" | "assess" | "about";
+type Tab = "home" | "check" | "shield" | "learn" | "quiz" | "media" | "assess" | "about";
 
 const SHOP_URL = "https://store.nesthive.ma";
 
@@ -112,6 +113,7 @@ export function App() {
 
         {tab === "home" ? <HomeScreen t={t} lang={lang} onOpen={setTab} /> : null}
         {tab === "assess" ? <AssessScreen lang={lang} /> : null}
+        {tab === "shield" ? <ShieldScreen lang={lang} /> : null}
         {tab === "check" ? (
           <CheckScreen
             t={t}
@@ -174,6 +176,7 @@ function HomeScreen({ t, lang, onOpen }: { t: UiText; lang: Lang; onOpen: (tab: 
   const web = !isNativeApp();
   const tiles: { key: Exclude<Tab, "home">; icon: string; tone: string }[] = [
     { key: "check", icon: "🔍", tone: "tone-teal" },
+    { key: "shield", icon: "🛡️", tone: "tone-shield" },
     { key: "assess", icon: "🧭", tone: "tone-rose" },
     { key: "quiz", icon: "✅", tone: "tone-violet" },
     { key: "media", icon: "🎬", tone: "tone-orange" },
