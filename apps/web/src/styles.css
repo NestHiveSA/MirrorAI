@@ -1084,3 +1084,29 @@ textarea {
 .shield-link.level-none { border-color: var(--green-500); }
 .shield-host { margin: 0 0 6px; font-family: ui-monospace, monospace; font-size: .95rem; color: var(--text-700); word-break: break-all; text-align: start; }
 .shield-link > strong { display: block; font-size: 1.1rem; color: var(--navy-900); }
+
+/* Illustrations from the NestHive awareness sticker series */
+.tile { justify-content: flex-end; }
+.tile-art {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  width: 52%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #fff;
+  padding: 4px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transform: rotate(-4deg);
+}
+.tile:nth-child(even) .tile-art { transform: rotate(4deg); }
+.lesson-art {
+  display: block;
+  width: 100%;
+  max-height: 170px;
+  object-fit: contain;
+  margin: -4px 0 8px;
+  border-radius: 16px;
+  background: #fff;
+}
