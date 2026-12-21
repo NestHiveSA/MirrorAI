@@ -174,14 +174,14 @@ function TabButton(props: { active: boolean; icon: string; label: string; onClic
 
 function HomeScreen({ t, lang, onOpen }: { t: UiText; lang: Lang; onOpen: (tab: Tab) => void }) {
   const web = !isNativeApp();
-  const tiles: { key: Exclude<Tab, "home">; icon: string; tone: string }[] = [
-    { key: "check", icon: "🔍", tone: "tone-teal" },
-    { key: "shield", icon: "🛡️", tone: "tone-shield" },
-    { key: "assess", icon: "🧭", tone: "tone-rose" },
-    { key: "quiz", icon: "✅", tone: "tone-violet" },
-    { key: "media", icon: "🎬", tone: "tone-orange" },
-    { key: "learn", icon: "🎓", tone: "tone-green" },
-    { key: "about", icon: "🔒", tone: "tone-navy" }
+  const tiles: { key: Exclude<Tab, "home">; art: string; tone: string }[] = [
+    { key: "check", art: "check", tone: "tone-teal" },
+    { key: "shield", art: "data", tone: "tone-shield" },
+    { key: "assess", art: "think", tone: "tone-rose" },
+    { key: "quiz", art: "aware", tone: "tone-violet" },
+    { key: "media", art: "ai", tone: "tone-orange" },
+    { key: "learn", art: "privacy", tone: "tone-green" },
+    { key: "about", art: "decide", tone: "tone-navy" }
   ];
 
   return (
@@ -196,18 +196,14 @@ function HomeScreen({ t, lang, onOpen }: { t: UiText; lang: Lang; onOpen: (tab: 
           const copy = tile.key === "assess" ? siteText[lang].assessTile : t.home.tiles[tile.key as keyof UiText["home"]["tiles"]];
           return (
             <button key={tile.key} type="button" className={`tile ${tile.tone}`} onClick={() => onOpen(tile.key)}>
-              <span className="tile-icon" aria-hidden="true">
-                {tile.icon}
-              </span>
+              <img className="tile-art" src={`/art/${tile.art}.webp`} alt="" loading="lazy" decoding="async" />
               <strong>{copy.title}</strong>
               <span className="tile-text">{copy.text}</span>
             </button>
           );
         })}
         <a className="tile tone-yellow" href={SHOP_URL} target="_blank" rel="noopener noreferrer">
-          <span className="tile-icon" aria-hidden="true">
-            👕
-          </span>
+          <img className="tile-art" src="/art/startup.webp" alt="" loading="lazy" decoding="async" />
           <strong>{t.home.tiles.shop.title}</strong>
           <span className="tile-text">{t.home.tiles.shop.text}</span>
           <span className="tile-external">↗ {t.home.external}</span>
@@ -460,6 +456,7 @@ function LearnScreen({ t, lang, quizFirst }: { t: UiText; lang: Lang; quizFirst:
         <div className="lesson-grid">
           {lessons[lang].map((lesson) => (
             <article key={lesson.id} className="lesson-card">
+              <img className="lesson-art" src={`/art/${lesson.id}.webp`} alt="" loading="lazy" decoding="async" />
               <h3>
                 <span aria-hidden="true">{lesson.icon}</span> {lesson.title}
               </h3>
