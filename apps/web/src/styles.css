@@ -1060,3 +1060,27 @@ textarea {
 .image-input { display: grid; gap: 6px; margin-bottom: 14px; }
 .image-button { display: inline-flex; justify-content: center; cursor: pointer; text-align: center; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* MIRROR-Shield (phase 1) */
+.tone-shield { --tone: #0f766e; }
+.intro-card h2 { margin: 0 0 6px; color: var(--navy-900); font-size: 1.25rem; }
+.shield-answers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shield-score { display: block; font-size: 2.6rem; font-weight: 900; line-height: 1.1; }
+.shield-score.level-strong { color: var(--green-500); }
+.shield-score.level-fair { color: var(--amber-500); }
+.shield-score.level-weak { color: #c0392b; }
+.shield-level { margin: 2px 0 10px; font-weight: 800; color: var(--navy-900); }
+.shield-fixes, .shield-findings { margin: 8px 0 12px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.shield-fixes { counter-reset: fix; }
+.shield-fixes li, .shield-findings li { display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--neutral-100); line-height: 1.7; border-inline-start: 5px solid var(--amber-500); }
+.shield-fixes li span, .shield-findings li span { color: var(--text-700); }
+.shield-findings li.sev-high { border-color: #c0392b; background: #fdeeee; }
+.shield-findings li.sev-medium { border-color: var(--orange-500); background: #fff4e8; }
+.shield-findings li.sev-low { border-color: var(--amber-500); }
+.shield-findings li.sev-good { border-color: var(--green-500); background: #eaf7f1; }
+.shield-link { margin-top: 14px; padding: 14px; border-radius: 18px; border: 2px solid var(--neutral-300); }
+.shield-link.level-high { border-color: #c0392b; }
+.shield-link.level-medium { border-color: var(--orange-500); }
+.shield-link.level-none { border-color: var(--green-500); }
+.shield-host { margin: 0 0 6px; font-family: ui-monospace, monospace; font-size: .95rem; color: var(--text-700); word-break: break-all; text-align: start; }
+.shield-link > strong { display: block; font-size: 1.1rem; color: var(--navy-900); }

@@ -37,6 +37,7 @@ export type UiText = {
     sub: string;
     tiles: {
       check: { title: string; text: string };
+      shield: { title: string; text: string };
       quiz: { title: string; text: string };
       media: { title: string; text: string };
       shop: { title: string; text: string };
@@ -128,6 +129,7 @@ export const ui: Record<Lang, UiText> = {
       sub: "ماذا تريد أن تفعل اليوم؟",
       tiles: {
         check: { title: "تحقّق", text: "افحص رسالة أو رابطاً مشبوهاً" },
+        shield: { title: "الدرع", text: "افحص أمان هاتفك وحساباتك ورابطاً قبل فتحه" },
         quiz: { title: "اختبر", text: "اختبر وعيك الرقمي في 8 أسئلة" },
         media: { title: "شاهد واستمع", text: "بودكاست ورسوم متحركة للتوعية" },
         shop: { title: "المتجر", text: "تيشيرتات وملصقات وحقائب NestHive" },
@@ -250,6 +252,7 @@ export const ui: Record<Lang, UiText> = {
       sub: "Que voulez-vous faire aujourd’hui ?",
       tiles: {
         check: { title: "Vérifier", text: "Analysez un message ou un lien suspect" },
+        shield: { title: "Bouclier", text: "Sécurité du téléphone, des comptes et d’un lien avant de l’ouvrir" },
         quiz: { title: "Tester", text: "Testez votre conscience numérique en 8 questions" },
         media: { title: "Regarder & écouter", text: "Podcast et dessins animés de sensibilisation" },
         shop: { title: "Boutique", text: "T-shirts, stickers et sacs NestHive" },
