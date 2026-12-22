@@ -250,14 +250,14 @@ function TabButton(props: { active: boolean; icon: string; label: string; onClic
 
 function HomeScreen({ t, lang, onOpen }: { t: UiText; lang: Lang; onOpen: (tab: Tab) => void }) {
   const web = !isNativeApp();
-  const tiles: { key: Exclude<Tab, "home">; art: string; tone: string }[] = [
-    { key: "check", art: "check", tone: "tone-teal" },
-    { key: "shield", art: "data", tone: "tone-shield" },
-    { key: "assess", art: "think", tone: "tone-rose" },
-    { key: "quiz", art: "aware", tone: "tone-violet" },
-    { key: "media", art: "ai", tone: "tone-orange" },
-    { key: "learn", art: "privacy", tone: "tone-green" },
-    { key: "about", art: "decide", tone: "tone-navy" }
+  const tiles: { key: Exclude<Tab, "home">; tone: string }[] = [
+    { key: "check", tone: "tone-teal" },
+    { key: "shield", tone: "tone-shield" },
+    { key: "assess", tone: "tone-rose" },
+    { key: "quiz", tone: "tone-violet" },
+    { key: "media", tone: "tone-orange" },
+    { key: "learn", tone: "tone-green" },
+    { key: "about", tone: "tone-navy" }
   ];
 
   return (
@@ -273,17 +273,21 @@ function HomeScreen({ t, lang, onOpen }: { t: UiText; lang: Lang; onOpen: (tab: 
           const copy = tile.key === "assess" ? siteText[lang].assessTile : t.home.tiles[tile.key as keyof UiText["home"]["tiles"]];
           return (
             <button key={tile.key} type="button" className={`tile ${tile.tone}`} onClick={() => onOpen(tile.key)}>
-              <img className="tile-art" src={`/art/${tile.art}.webp`} alt="" loading="lazy" decoding="async" />
-              <strong>{copy.title}</strong>
-              <span className="tile-text">{copy.text}</span>
+              <img className="tile-photo" src={`/art/scenes/${tile.key}.webp`} alt="" loading="lazy" decoding="async" />
+              <span className="tile-body">
+                <strong>{copy.title}</strong>
+                <span className="tile-text">{copy.text}</span>
+              </span>
             </button>
           );
         })}
         <a className="tile tone-yellow" href={SHOP_URL} target="_blank" rel="noopener noreferrer">
-          <img className="tile-art" src="/art/startup.webp" alt="" loading="lazy" decoding="async" />
-          <strong>{t.home.tiles.shop.title}</strong>
-          <span className="tile-text">{t.home.tiles.shop.text}</span>
-          <span className="tile-external">↗ {t.home.external}</span>
+          <img className="tile-photo" src="/art/scenes/shop.webp" alt="" loading="lazy" decoding="async" />
+          <span className="tile-body">
+            <strong>{t.home.tiles.shop.title}</strong>
+            <span className="tile-text">{t.home.tiles.shop.text}</span>
+            <span className="tile-external">↗ {t.home.external}</span>
+          </span>
         </a>
       </div>
       {web ? <FieldStory lang={lang} onGo={onOpen} /> : null}
