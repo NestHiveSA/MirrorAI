@@ -7,6 +7,8 @@ import { LIMITS, SCORE_MEANING, actionsFor, copyForSignal, levelClassName, level
 import { type Lang, type UiText, dirFor, readStoredLang, storeLang, ui } from "./i18n";
 import { lessons, quiz, scoreLevel } from "./learn";
 import { ShieldScreen } from "./shield-screen";
+import { canCheck, loadPlan, recordCheck, startTrial } from "./plan";
+import { LimitCard, PlanBar, PlanSheet } from "./plan-ui";
 import { AppSoon, AssessScreen, FieldStory, Hero, isNativeApp, siteText } from "./site";
 
 type Tab = "home" | "check" | "shield" | "learn" | "quiz" | "media" | "assess" | "about";
@@ -32,6 +34,9 @@ export function App() {
   const [url, setUrl] = useState("");
   const [state, setState] = useState<AnalysisState>({ status: "idle" });
   const [imageState, setImageState] = useState<ImageState>({ status: "idle" });
+  const [plan, setPlan] = useState(() => loadPlan());
+  const [plansOpen, setPlansOpen] = useState(false);
+  const [limitHit, setLimitHit] = useState(false);
   const t = ui[lang];
 
   useEffect(() => {
@@ -59,10 +64,20 @@ export function App() {
       return;
     }
 
+    const current = loadPlan();
+    if (!canCheck(current)) {
+      setPlan(current);
+      setLimitHit(true);
+      setState({ status: "idle" });
+      return;
+    }
+
+    setLimitHit(false);
     setState({ status: "loading" });
 
     try {
       setState({ status: "success", result: await analyze(buildRequestBody(content, url)) });
+      setPlan(recordCheck(current));
     } catch {
       setState({ status: "error", message: t.check.apiError });
     }
@@ -114,6 +129,10 @@ export function App() {
         {tab === "home" ? <HomeScreen t={t} lang={lang} onOpen={setTab} /> : null}
         {tab === "assess" ? <AssessScreen lang={lang} /> : null}
         {tab === "shield" ? <ShieldScreen lang={lang} /> : null}
+        {tab === "check" ? <PlanBar lang={lang} plan={plan} onOpen={() => setPlansOpen(true)} /> : null}
+        {tab === "check" && limitHit ? (
+          <LimitCard lang={lang} onPlans={() => setPlansOpen(true)} onShield={() => setTab("shield")} />
+        ) : null}
         {tab === "check" ? (
           <CheckScreen
             t={t}
@@ -152,6 +171,18 @@ export function App() {
       </nav>
 
       {state.status === "loading" ? <div className="loading-bar" aria-hidden="true" /> : null}
+      {plansOpen ? (
+        <PlanSheet
+          lang={lang}
+          plan={plan}
+          onTrial={() => {
+            setPlan(startTrial(loadPlan()));
+            setLimitHit(false);
+            setPlansOpen(false);
+          }}
+          onClose={() => setPlansOpen(false)}
+        />
+      ) : null}
     </div>
   );
 }
