@@ -153,6 +153,20 @@ describe("coverage gaps found in live testing (risk-v0.2)", () => {
     }
   });
 
+  it("does not treat an unrelated word that starts with an institution name as a look-alike", () => {
+    for (const url of ["https://posterizer.app", "https://www.posters-shop.com"]) {
+      const result = analyzeRequest({ input_type: "INPUT-URL", url });
+      expect(result.signals.map((signal) => signal.signal_id)).not.toContain("SIG-007");
+    }
+  });
+
+  it("still flags an institution name with a scam add-on glued to it", () => {
+    for (const url of ["https://baridmaroc.top", "https://amanalivraison.xyz", "https://attijari24.com"]) {
+      const result = analyzeRequest({ input_type: "INPUT-URL", url });
+      expect(result.signals.map((signal) => signal.signal_id)).toContain("SIG-007");
+    }
+  });
+
   it("does not match short institution names inside unrelated domains", () => {
     const result = analyzeRequest({ input_type: "INPUT-URL", url: "https://www.william-shop.com" });
 

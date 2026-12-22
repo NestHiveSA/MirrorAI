@@ -453,12 +453,18 @@ function isOfficialHost(hostname: string): boolean {
   );
 }
 
+// A host label that starts with an institution name counts as impersonation only
+// when what follows looks like a scam add-on (baridmaroc, amanalivraison,
+// attijari24), not an unrelated word that happens to share the start (posterizer).
+const IMPERSONATION_SUFFIX =
+  /^(\d+|ma|maroc|morocco|bank|banque|online|en-ligne|secure|securite|login|connexion|pay|paiement|payment|service|services|client|clients|support|help|app|web|net|info|colis|livraison|delivery|track|tracking|verify|verification|update|account|compte|bonus|cadeau|gift|promo)+$/;
+
 function findImpersonatedInstitution(hostname: string): string | null {
   const labels = hostname.split(/[.-]/).filter(Boolean);
 
   for (const institution of officialInstitutions) {
     const matches = institution.hostTokens.some((token) =>
-      labels.some((label) => label === token || (token.length >= 5 && label.startsWith(token)) || label === `${token}bank`)
+      labels.some((label) => label === token || label === `${token}bank` || (token.length >= 5 && label.startsWith(token) && IMPERSONATION_SUFFIX.test(label.slice(token.length))))
     );
 
     if (matches) {
