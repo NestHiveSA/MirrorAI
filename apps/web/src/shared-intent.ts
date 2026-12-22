@@ -8,7 +8,7 @@ export const MAX_SHARED_CHARS = 5000;
 
 export type ShareTarget = EventTarget & { __mirrorShared?: string };
 
-const defaultTarget = (): ShareTarget => globalThis as unknown as ShareTarget;
+const defaultTarget = (): ShareTarget => globalThis;
 
 const URL_RE = /\bhttps?:\/\/[^\s<>"'«»]+/i;
 const BARE_DOMAIN_RE = /\b(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,24}(?:\/[^\s<>"'«»]*)?/i;
