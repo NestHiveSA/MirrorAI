@@ -1126,3 +1126,39 @@ textarea {
 .plan-cols ul { margin: 6px 0 0; padding-inline-start: 18px; font-size: 0.9rem; line-height: 1.6; }
 .plan-wide { width: 100%; margin-top: 8px; }
 .plan-wide:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Share sheet intake and result card (MIRROR-ADR-003) */
+.shared-notice {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #e0f2fe;
+  color: #075985;
+  font-weight: 600;
+}
+.share-card-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.share-card-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 20px;
+  background: #0b1b33;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.share-card-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+}
+.home-slogan {
+  margin: 6px 0 0;
+  font-weight: 800;
+  color: #0f766e;
+}
