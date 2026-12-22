@@ -11,8 +11,8 @@ import type { Lang } from "./i18n";
  *   one free trial. The paid subscription will go through Google Play Billing
  *   once the app is published there; nothing is sold before that.
  */
-export const FREE_DAILY_CHECKS = 10;
-export const TRIAL_DAYS = 14;
+export const FREE_DAILY_CHECKS = 5;
+export const TRIAL_DAYS = 7;
 const KEY = "mirrorai.plan.v1";
 const DAY_MS = 86_400_000;
 
@@ -108,12 +108,12 @@ export const planText: Record<
     free: "الخطة المجانية",
     left: (n) => `بقي لك ${n} من ${FREE_DAILY_CHECKS} فحوص اليوم`,
     seePro: "اكتشف Pro",
-    trial: (n) => `تجربة Pro المجانية · بقي ${n} يوماً`,
+    trial: (n) => `تجربة Pro المجانية · الأيام المتبقية: ${n}`,
     paid: "MirrorAI Pro مفعّل",
     title: "MirrorAI Pro",
     freeList: [`${FREE_DAILY_CHECKS} فحوص للرسائل يومياً`, "فحص الروابط وفحوص الحماية الذاتية", "الدروس والاختبار ودليل التحقق", "كل نصائح السلامة"],
     proList: ["فحوص الرسائل بلا حد يومي", "كل مزايا المجانية"],
-    start: (n) => `ابدأ تجربة مجانية ${n} يوماً`,
+    start: (n) => `ابدأ تجربة مجانية ${n} أيام`,
     soon: "الاشتراك عبر Google Play · قريباً",
     note: "لا يُطلب منك أي دفع الآن. سيتوفر الاشتراك عند صدور التطبيق على Google Play. نصائح السلامة مجانية دائماً.",
     used: "استعملت تجربتك المجانية. ",
