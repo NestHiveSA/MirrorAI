@@ -3,6 +3,8 @@ import { AnalysisResultSchema } from "@mirrorai/shared";
 import {
   analyzeRequest,
   deriveRiskLevel,
+  editDistance,
+  normalizeLookalike,
   validateResultInvariants
 } from "./index.js";
 
@@ -203,3 +205,32 @@ describe("recruitment scam signals", () => {
     expect(result.signals).toEqual([]);
   });
 });
+
+describe("typosquatted look-alike domains", () => {
+  const flagged = (url: string) =>
+    analyzeRequest({ input_type: "INPUT-URL", url }).signals.some((s) => s.signal_id === "SIG-007" && s.severity >= 5);
+
+  it("catches swapped, missing, doubled or digit-for-letter names", () => {
+    expect(flagged("https://attijariwafabnak.com/login")).toBe(true);
+    expect(flagged("https://jurnia-ma.shop")).toBe(true);
+    expect(flagged("http://c1hbank.ma.verify-account.net")).toBe(true);
+    expect(flagged("https://cashpluss.ma")).toBe(true);
+    expect(flagged("https://wafacsh.com/retrait")).toBe(true);
+  });
+
+  it("leaves official sites and ordinary names alone", () => {
+    expect(flagged("https://www.attijariwafabank.com")).toBe(false);
+    expect(flagged("https://www.jumia.ma/")).toBe(false);
+    expect(flagged("https://www.wikipedia.org")).toBe(false);
+    expect(flagged("https://media.ma")).toBe(false);
+    expect(flagged("https://www.bankofamerica.com")).toBe(false);
+    expect(flagged("https://jumbo.ma")).toBe(false);
+  });
+
+  it("measures edits including adjacent swaps", () => {
+    expect(editDistance("bank", "bnak")).toBe(1);
+    expect(normalizeLookalike("c1hbank")).toBe("cihbank");
+    expect(normalizeLookalike("jurnia")).toBe("jumia");
+  });
+});
+
