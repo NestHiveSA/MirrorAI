@@ -63,8 +63,8 @@ const F: Record<string, Omit<LinkFinding, "id">> = {
     severity: "high",
     title: { ar: "اسم جهة معروفة على موقع غير رسمي", fr: "Nom d’un organisme connu sur un site non officiel" },
     why: {
-      ar: "الرابط يستعمل اسم بنك أو مؤسسة أو شركة معروفة، لكنه ليس موقعها الرسمي. اكتب عنوان الموقع الرسمي بنفسك.",
-      fr: "Le lien reprend le nom d’une banque ou d’un organisme connu, sans être son site officiel. Tapez vous-même l’adresse officielle."
+      ar: "الرابط يستعمل اسم بنك أو مؤسسة أو شركة معروفة، أو يقلّده بتغيير حرف أو رقم (مثل jurnia بدل jumia)، لكنه ليس موقعها الرسمي. اكتب عنوان الموقع الرسمي بنفسك.",
+      fr: "Le lien reprend le nom d’une banque ou d’un organisme connu, ou l’imite en changeant une lettre ou un chiffre (jurnia au lieu de jumia), sans être son site officiel. Tapez vous-même l’adresse officielle."
     }
   },
   pattern: {

@@ -466,6 +466,66 @@ function findImpersonatedInstitution(hostname: string): string | null {
     }
   }
 
+  return findTyposquattedInstitution(hostname);
+}
+
+// Typosquatting: one letter changed, swapped, added or removed
+// (attijariwafabnak.com, jurnia-ma.shop, c1hbank.ma). Digits that look like
+// letters are read as those letters first. Only names of 5+ letters are
+// compared, so short acronyms (CIH, BCP, IAM) never match ordinary words.
+const LOOKALIKE_CHARS: Array<[RegExp, string]> = [
+  [/0/g, "o"],
+  [/1/g, "i"],
+  [/3/g, "e"],
+  [/4/g, "a"],
+  [/5/g, "s"],
+  [/7/g, "t"],
+  [/rn/g, "m"],
+  [/vv/g, "w"]
+];
+
+export function normalizeLookalike(label: string): string {
+  return LOOKALIKE_CHARS.reduce((value, [pattern, letter]) => value.replace(pattern, letter), label.toLowerCase());
+}
+
+/** Optimal string alignment distance (Levenshtein plus adjacent swaps). */
+export function editDistance(a: string, b: string): number {
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) d[0]![j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(d[i - 1]![j]! + 1, d[i]![j - 1]! + 1, d[i - 1]![j - 1]! + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, d[i - 2]![j - 2]! + 1);
+      d[i]![j] = v;
+    }
+  }
+  return d[a.length]![b.length]!;
+}
+
+function findTyposquattedInstitution(hostname: string): string | null {
+  const parts = hostname.split(".").filter(Boolean);
+  // Each dot label, its hyphen pieces, and the label with hyphens removed.
+  const candidates = new Set<string>();
+  for (const part of parts) {
+    candidates.add(normalizeLookalike(part.replace(/-/g, "")));
+    for (const piece of part.split("-")) if (piece) candidates.add(normalizeLookalike(piece));
+  }
+
+  for (const institution of officialInstitutions) {
+    const names = new Set<string>([
+      ...institution.hostTokens,
+      ...institution.domains.map((domain) => domain.split(".")[0]!)
+    ]);
+    for (const name of names) {
+      if (name.length < 5) continue;
+      for (const candidate of candidates) {
+        if (candidate === name || candidate.startsWith(name)) return institution.name;
+        if (candidate.length >= 4 && editDistance(candidate, name) <= 1) return institution.name;
+      }
+    }
+  }
   return null;
 }
 
