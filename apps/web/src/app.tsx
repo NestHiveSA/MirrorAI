@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { AnalysisResult } from "@mirrorai/shared";
 import { analyze } from "./analyze";
 import { buildRequestBody } from "./request";
@@ -9,6 +9,8 @@ import { lessons, quiz, scoreLevel } from "./learn";
 import { ShieldScreen } from "./shield-screen";
 import { canCheck, loadPlan, recordCheck, startTrial } from "./plan";
 import { LimitCard, PlanBar, PlanSheet } from "./plan-ui";
+import { SLOGAN, shareResultCard, shareText } from "./share-card";
+import { listenForShares, splitShared } from "./shared-intent";
 import { AppSoon, AssessScreen, FieldStory, Hero, isNativeApp, siteText } from "./site";
 
 type Tab = "home" | "check" | "shield" | "learn" | "quiz" | "media" | "assess" | "about";
@@ -37,6 +39,8 @@ export function App() {
   const [plan, setPlan] = useState(() => loadPlan());
   const [plansOpen, setPlansOpen] = useState(false);
   const [limitHit, setLimitHit] = useState(false);
+  const [sharedIn, setSharedIn] = useState(false);
+  const [cardNote, setCardNote] = useState<string | null>(null);
   const t = ui[lang];
 
   useEffect(() => {
@@ -58,8 +62,13 @@ export function App() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSharedIn(false);
+    await runCheck(content, url);
+  }
 
-    if (!content.trim() && !url.trim()) {
+  async function runCheck(checkContent: string, checkUrl: string) {
+    setCardNote(null);
+    if (!checkContent.trim() && !checkUrl.trim()) {
       setState({ status: "error", message: t.check.emptyInput });
       return;
     }
@@ -76,10 +85,35 @@ export function App() {
     setState({ status: "loading" });
 
     try {
-      setState({ status: "success", result: await analyze(buildRequestBody(content, url)) });
+      setState({ status: "success", result: await analyze(buildRequestBody(checkContent, checkUrl)) });
       setPlan(recordCheck(current));
     } catch {
       setState({ status: "error", message: t.check.apiError });
+    }
+  }
+
+  // Text shared to MirrorAI from another app (Android share sheet) is checked at once.
+  const runCheckRef = useRef(runCheck);
+  runCheckRef.current = runCheck;
+  useEffect(() => {
+    return listenForShares((text) => {
+      const shared = splitShared(text);
+      setContent(shared.content);
+      setUrl(shared.url);
+      setImageState({ status: "idle" });
+      setTab("check");
+      setSharedIn(true);
+      void runCheckRef.current(shared.content, shared.url);
+    });
+  }, []);
+
+  async function handleShareCard() {
+    if (state.status !== "success") return;
+    try {
+      const outcome = await shareResultCard(state.result, lang);
+      setCardNote(outcome === "saved" ? shareText[lang].saved : null);
+    } catch {
+      setCardNote(shareText[lang].failed);
     }
   }
 
@@ -100,6 +134,8 @@ export function App() {
   }
 
   function clearAll() {
+    setSharedIn(false);
+    setCardNote(null);
     setContent("");
     setUrl("");
     setState({ status: "idle" });
@@ -133,6 +169,11 @@ export function App() {
         {tab === "check" && limitHit ? (
           <LimitCard lang={lang} onPlans={() => setPlansOpen(true)} onShield={() => setTab("shield")} />
         ) : null}
+        {tab === "check" && sharedIn ? (
+          <p className="shared-notice" role="status">
+            {shareText[lang].sharedNotice}
+          </p>
+        ) : null}
         {tab === "check" ? (
           <CheckScreen
             t={t}
@@ -154,6 +195,10 @@ export function App() {
               setState({ status: "idle" });
             }}
             onClear={clearAll}
+            onShareCard={() => {
+              void handleShareCard();
+            }}
+            cardNote={cardNote}
           />
         ) : null}
         {tab === "learn" ? <LearnScreen t={t} lang={lang} quizFirst={false} /> : null}
@@ -221,6 +266,7 @@ function HomeScreen({ t, lang, onOpen }: { t: UiText; lang: Lang; onOpen: (tab: 
       <div className="home-head">
         <h2 id="home-title">{web ? siteText[lang].tilesTitle : t.home.hello}</h2>
         {web ? null : <p>{t.home.sub}</p>}
+        <p className="home-slogan">{SLOGAN[lang]}</p>
       </div>
       <div className="tile-grid">
         {tiles.map((tile) => {
@@ -294,9 +340,11 @@ type CheckProps = {
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onExample: () => void;
   onClear: () => void;
+  onShareCard: () => void;
+  cardNote: string | null;
 };
 
-function CheckScreen({ t, lang, content, url, state, imageState, onImage, onContent, onUrl, onSubmit, onExample, onClear }: CheckProps) {
+function CheckScreen({ t, lang, content, url, state, imageState, onImage, onContent, onUrl, onSubmit, onExample, onClear, onShareCard, cardNote }: CheckProps) {
   const result = state.status === "success" ? state.result : null;
   const checkSteps = result ? verificationSteps(content, result, lang) : [];
 
@@ -427,6 +475,13 @@ function CheckScreen({ t, lang, content, url, state, imageState, onImage, onCont
                 ))}
               </ul>
             </article>
+
+            <div className="share-card-row full-width">
+              <button type="button" className="share-card-button" onClick={onShareCard}>
+                📤 {shareText[lang].button}
+              </button>
+              {cardNote ? <p className="share-card-note">{cardNote}</p> : null}
+            </div>
 
             {checkSteps.length > 0 ? (
               <article className="result-card full-width">
