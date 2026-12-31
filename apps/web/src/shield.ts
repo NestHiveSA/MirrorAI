@@ -103,8 +103,8 @@ const F: Record<string, Omit<LinkFinding, "id">> = {
     severity: "good",
     title: { ar: "عنوان رسمي معروف", fr: "Adresse officielle connue" },
     why: {
-      ar: "هذا العنوان من قائمة المواقع الرسمية المعروفة لدى MirrorAI. ومع ذلك، تأكّد أنك وصلت إليه بنفسك لا عبر رسالة.",
-      fr: "Cette adresse figure dans la liste des sites officiels connus de MirrorAI. Vérifiez quand même que vous y êtes allé vous-même."
+      ar: "هذا العنوان من قائمة المواقع الرسمية المعروفة لدى درع القرار. ومع ذلك، تأكّد أنك وصلت إليه بنفسك لا عبر رسالة.",
+      fr: "Cette adresse figure dans la liste des sites officiels connus de Bouclier Décision. Vérifiez quand même que vous y êtes allé vous-même."
     }
   }
 };

@@ -82,7 +82,7 @@ public class MainActivity extends BridgeActivity {
                 byte[] bytes = Base64.decode(base64Png, Base64.DEFAULT);
                 File dir = new File(getCacheDir(), "share");
                 if (!dir.exists() && !dir.mkdirs()) return;
-                File file = new File(dir, "mirrorai-result.png");
+                File file = new File(dir, "adir-result.png");
                 try (FileOutputStream out = new FileOutputStream(file)) {
                     out.write(bytes);
                 }
@@ -93,7 +93,7 @@ public class MainActivity extends BridgeActivity {
                 send.putExtra(Intent.EXTRA_STREAM, uri);
                 if (caption != null) send.putExtra(Intent.EXTRA_TEXT, caption);
                 send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                runOnUiThread(() -> startActivity(Intent.createChooser(send, "MirrorAI")));
+                runOnUiThread(() -> startActivity(Intent.createChooser(send, getString(R.string.app_name))));
             } catch (Exception ignored) {
                 // Nothing to share; the web page keeps showing the result.
             }

@@ -53,7 +53,7 @@ export const lessons: Record<Lang, Lesson[]> = {
       icon: "🔗",
       title: "الروابط المخفية",
       looksLike: "رابط مختصر أو اسم موقع يشبه الرسمي مع حرف زائد أو امتداد غريب.",
-      doThis: "لا تفتح الرابط. اكتب عنوان الموقع الرسمي بنفسك، أو افحص الرسالة في MirrorAI."
+      doThis: "لا تفتح الرابط. اكتب عنوان الموقع الرسمي بنفسك، أو افحص الرسالة في درع القرار."
     },
     {
       id: "fake-news",
@@ -97,7 +97,7 @@ export const lessons: Record<Lang, Lesson[]> = {
       icon: "🔗",
       title: "Les liens masqués",
       looksLike: "Un lien raccourci, ou un nom de site qui imite l’officiel avec une lettre en plus ou une extension étrange.",
-      doThis: "N’ouvrez pas le lien. Tapez vous-même l’adresse officielle, ou vérifiez le message dans MirrorAI."
+      doThis: "N’ouvrez pas le lien. Tapez vous-même l’adresse officielle, ou vérifiez le message dans Bouclier Décision."
     },
     {
       id: "fake-news",

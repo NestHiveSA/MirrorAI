@@ -1221,3 +1221,6 @@ textarea {
   .tile-grid > .tile:first-child .tile-photo { aspect-ratio: 2.6 / 1; }
   .tile-grid > .tile:first-child strong { font-size: 1.25rem; }
 }
+
+/* ADIR localized header: longer French text wraps gracefully, without clipping. */
+.brand-row h1 { overflow-wrap: break-word; line-height: 1.22; }

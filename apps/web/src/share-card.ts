@@ -4,6 +4,7 @@
 import type { AnalysisResult } from "@mirrorai/shared";
 import { actionsFor, levelLabel, summaryFor } from "./copy";
 import type { Lang } from "./i18n";
+import { brandName } from "./brand";
 
 export const SLOGAN: Record<Lang, string> = {
   ar: "قبل ما تضغط، تحقّق.",
@@ -24,18 +25,18 @@ export const shareText: Record<Lang, {
     saved: "تم حفظ البطاقة في التنزيلات.",
     failed: "تعذر تجهيز البطاقة.",
     sharedNotice: "وصلنا المحتوى الذي شاركته من تطبيق آخر، وهذه نتيجة فحصه.",
-    caption: "فحصت رسالة مشبوهة بـ MirrorAI قبل ما نضغط. قبل ما تضغط، تحقّق.",
+    caption: "فحصت رسالة مشبوهة بـ درع القرار قبل ما نضغط. قبل ما تضغط، تحقّق.",
     levelHeading: "مستوى الخطر",
-    footer: "MirrorAI • منتج من NestHive • nesthive.ma"
+    footer: "درع القرار • من العش الرقمي | NestHive • nesthive.ma"
   },
   fr: {
     button: "Partager le résultat en image",
     saved: "Image enregistrée dans les téléchargements.",
     failed: "Impossible de préparer l’image.",
     sharedNotice: "Nous avons reçu le contenu partagé depuis une autre application ; voici le résultat.",
-    caption: "J’ai vérifié un message suspect avec MirrorAI avant de cliquer. Avant de cliquer, vérifiez.",
+    caption: "J’ai vérifié un message suspect avec Bouclier Décision avant de cliquer. Avant de cliquer, vérifiez.",
     levelHeading: "Niveau de risque",
-    footer: "MirrorAI • Un produit NestHive • nesthive.ma"
+    footer: "Bouclier Décision • Un produit NestHive • nesthive.ma"
   }
 };
 
@@ -116,7 +117,7 @@ export function renderShareCard(card: ShareCardContent, lang: Lang): string {
   // Brand
   ctx.fillStyle = "#ffffff";
   ctx.font = `800 64px ${font}`;
-  ctx.fillText("MirrorAI", W / 2, 130);
+  ctx.fillText(brandName[lang], W / 2, 130);
   ctx.fillStyle = "#93c5fd";
   ctx.font = `600 40px ${font}`;
   ctx.fillText(card.slogan, W / 2, 195);
@@ -174,7 +175,7 @@ export async function shareResultCard(result: AnalysisResult, lang: Lang): Promi
   }
 
   const blob = await (await fetch(dataUrl)).blob();
-  const file = new File([blob], "mirrorai-result.png", { type: "image/png" });
+  const file = new File([blob], "adir-result.png", { type: "image/png" });
   const nav = navigator as Navigator & { canShare?: (data: ShareData) => boolean };
   if (nav.share && nav.canShare?.({ files: [file] })) {
     await nav.share({ files: [file], text: caption });
@@ -183,7 +184,7 @@ export async function shareResultCard(result: AnalysisResult, lang: Lang): Promi
 
   const a = document.createElement("a");
   a.href = dataUrl;
-  a.download = "mirrorai-result.png";
+  a.download = "adir-result.png";
   a.click();
   return "saved";
 }

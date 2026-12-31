@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mirrorai-shell-v1';
+const CACHE_NAME = 'mirrorai-shell-adir-20261231';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

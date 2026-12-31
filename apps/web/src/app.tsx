@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { AnalysisResult } from "@mirrorai/shared";
+import { brandName } from "./brand";
 import { analyze } from "./analyze";
 import { buildRequestBody } from "./request";
 import { ImageTooLargeError, extractTextFromImage, verificationSteps } from "./image-check";
@@ -46,7 +47,7 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = dirFor(lang);
-    document.title = `MirrorAI — ${ui[lang].tagline}`;
+    document.title = `${brandName[lang]} — ${ui[lang].tagline}`;
   }, [lang]);
 
   useEffect(() => {
@@ -147,9 +148,9 @@ export function App() {
       <main className="app-shell">
         <header className="brand-header">
           <div className="brand-row">
-            <img className="brand-logo" src="/brand/mirrorai-logo.png" alt="MirrorAI" />
+            <img className="brand-logo" src="/brand/mirrorai-logo.png" alt={brandName[lang]} />
             <div className="brand-title-wrap">
-              <h1>MirrorAI</h1>
+              <h1>{brandName[lang]}</h1>
               <p className="brand-tagline">{t.tagline}</p>
             </div>
             <button type="button" className="lang-switch" onClick={switchLang} lang={lang === "ar" ? "fr" : "ar"}>
@@ -207,7 +208,7 @@ export function App() {
         {tab === "about" ? <AboutScreen t={t} /> : null}
       </main>
 
-      <nav className="tab-bar" aria-label="MirrorAI">
+      <nav className="tab-bar" aria-label={brandName[lang]}>
         <TabButton active={tab === "home"} icon="🏠" label={t.tabs.home} onClick={() => setTab("home")} />
         <TabButton active={tab === "check"} icon="🔍" label={t.tabs.check} onClick={() => setTab("check")} />
         <TabButton active={tab === "learn" || tab === "quiz"} icon="🎓" label={t.tabs.learn} onClick={() => setTab("learn")} />

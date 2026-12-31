@@ -39,7 +39,10 @@ describe("App", () => {
     const markup = renderToStaticMarkup(<App />);
 
     expect(markup).toContain("رفيقك الرقمي");
-    expect(markup).toContain("منتج من NestHive");
+    expect(markup).toContain("من العش الرقمي | NestHive");
+    expect(markup).toContain("<h1>درع القرار</h1>");
+    expect(markup).not.toContain("MirrorAI");
+    expect(markup).toContain("https://play.google.com/store/apps/details?id=ma.nesthive.mirrorai");
     for (const title of ["تحقّق", "اختبر", "شاهد واستمع", "المتجر", "تعلّم", "عن التطبيق"]) {
       expect(markup).toContain(title);
     }

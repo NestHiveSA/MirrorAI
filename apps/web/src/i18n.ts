@@ -121,11 +121,11 @@ export type UiText = {
 export const ui: Record<Lang, UiText> = {
   ar: {
     tagline: "رفيقك الرقمي",
-    attribution: "منتج من NestHive",
+    attribution: "من العش الرقمي | NestHive",
     langSwitch: "Français",
     tabs: { home: "الرئيسية", check: "تحقّق", learn: "تعلّم", about: "عن التطبيق" },
     home: {
-      hello: "مرحباً بك في MirrorAI",
+      hello: "مرحباً بك في درع القرار",
       sub: "ماذا تريد أن تفعل اليوم؟",
       tiles: {
         check: { title: "تحقّق", text: "افحص رسالة أو رابطاً مشبوهاً" },
@@ -219,12 +219,12 @@ export const ui: Record<Lang, UiText> = {
       }
     },
     about: {
-      heading: "عن MirrorAI",
-      what: "MirrorAI رفيق رقمي يساعدك على فهم الرسائل والروابط المشبوهة قبل أن تتفاعل معها. لا يقرر بدلاً منك، بل يريك الإشارات بوضوح لتقرر أنت بوعي.",
+      heading: "عن درع القرار",
+      what: "درع القرار رفيق رقمي يساعدك على فهم الرسائل والروابط المشبوهة قبل أن تتفاعل معها. لا يقرر بدلاً منك، بل يريك الإشارات بوضوح لتقرر أنت بوعي.",
       howHeading: "كيف يعمل؟",
       how: [
         "تلصق الرسالة أو المنشور، ومعه الرابط إن وُجد.",
-        "يبحث MirrorAI عن إشارات معروفة في الاحتيال والتضليل: الاستعجال، طلب الكود، الجوائز، انتحال الجهات، الروابط المخفية.",
+        "يبحث درع القرار عن إشارات معروفة في الاحتيال والتضليل: الاستعجال، طلب الكود، الجوائز، انتحال الجهات، الروابط المخفية.",
         "تحصل على مستوى الخطر، وشرح كل إشارة، ونصائح عملية لما تفعله الآن."
       ],
       privacyHeading: "خصوصيتك",
@@ -235,11 +235,11 @@ export const ui: Record<Lang, UiText> = {
       ],
       privacyLink: "اقرأ سياسة الخصوصية كاملة",
       freeHeading: "مجاني",
-      free: "MirrorAI مجاني بالكامل في هذه المرحلة.",
+      free: "درع القرار مجاني بالكامل في هذه المرحلة.",
       madeByHeading: "من صنع NestHive",
       madeBy: "NestHive (العش الرقمي) شركة مغربية من آيت أورير، إقليم الحوز، تعمل على نقل الناس من العمل التقليدي إلى العمل الرقمي، وعلى نشر الوعي الرقمي.",
       contactHeading: "تواصل معنا",
-      disclaimer: "MirrorAI أداة توعية ولا يضمن كشف كل أنواع الاحتيال. القرار الأخير لك دائماً."
+      disclaimer: "درع القرار أداة توعية ولا يضمن كشف كل أنواع الاحتيال. القرار الأخير لك دائماً."
     }
   },
   fr: {
@@ -248,7 +248,7 @@ export const ui: Record<Lang, UiText> = {
     langSwitch: "العربية",
     tabs: { home: "Accueil", check: "Vérifier", learn: "Apprendre", about: "À propos" },
     home: {
-      hello: "Bienvenue sur MirrorAI",
+      hello: "Bienvenue sur Bouclier Décision",
       sub: "Que voulez-vous faire aujourd’hui ?",
       tiles: {
         check: { title: "Vérifier", text: "Analysez un message ou un lien suspect" },
@@ -342,12 +342,12 @@ export const ui: Record<Lang, UiText> = {
       }
     },
     about: {
-      heading: "À propos de MirrorAI",
-      what: "MirrorAI est un compagnon numérique qui vous aide à comprendre les messages et liens suspects avant d’agir. Il ne décide pas à votre place : il vous montre clairement les signaux pour que vous décidiez en connaissance de cause.",
+      heading: "À propos de Bouclier Décision",
+      what: "Bouclier Décision est un compagnon numérique qui vous aide à comprendre les messages et liens suspects avant d’agir. Il ne décide pas à votre place : il vous montre clairement les signaux pour que vous décidiez en connaissance de cause.",
       howHeading: "Comment ça marche ?",
       how: [
         "Vous collez le message ou la publication, avec le lien s’il y en a un.",
-        "MirrorAI recherche des signaux connus de fraude et de désinformation : urgence, demande de code, faux gains, usurpation d’identité, liens masqués.",
+        "Bouclier Décision recherche des signaux connus de fraude et de désinformation : urgence, demande de code, faux gains, usurpation d’identité, liens masqués.",
         "Vous obtenez un niveau de risque, l’explication de chaque signal et des conseils concrets."
       ],
       privacyHeading: "Votre vie privée",
@@ -358,11 +358,11 @@ export const ui: Record<Lang, UiText> = {
       ],
       privacyLink: "Lire la politique de confidentialité",
       freeHeading: "Gratuit",
-      free: "MirrorAI est entièrement gratuit à ce stade.",
+      free: "Bouclier Décision est entièrement gratuit à ce stade.",
       madeByHeading: "Créé par NestHive",
       madeBy: "NestHive (Le Nid Numérique) est une entreprise marocaine d’Aït Ourir, province d’Al Haouz, qui accompagne le passage du travail traditionnel au travail numérique et diffuse la conscience numérique.",
       contactHeading: "Nous contacter",
-      disclaimer: "MirrorAI est un outil de sensibilisation et ne garantit pas de détecter toutes les arnaques. La décision finale vous appartient toujours."
+      disclaimer: "Bouclier Décision est un outil de sensibilisation et ne garantit pas de détecter toutes les arnaques. La décision finale vous appartient toujours."
     }
   }
 };

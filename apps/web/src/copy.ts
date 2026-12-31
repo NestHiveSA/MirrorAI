@@ -198,12 +198,12 @@ export const signalCopyFr: Record<string, SignalCopy> = {
 const fallbackSignalCopy: Record<Lang, SignalCopy> = {
   ar: {
     title: "إشارة تستحق الانتباه",
-    description: "رصد MirrorAI نمطاً يستحق المراجعة في هذا المحتوى.",
+    description: "رصد درع القرار نمطاً يستحق المراجعة في هذا المحتوى.",
     tip: "تحقق من المصدر قبل أن تتصرف."
   },
   fr: {
     title: "Signal à surveiller",
-    description: "MirrorAI a repéré un élément qui mérite d’être vérifié dans ce contenu.",
+    description: "Bouclier Décision a repéré un élément qui mérite d’être vérifié dans ce contenu.",
     tip: "Vérifiez la source avant d’agir."
   }
 };
@@ -284,12 +284,12 @@ export const SCORE_MEANING: Record<Lang, string> = {
 export const LIMITS: Record<Lang, string[]> = {
   ar: [
     "التحليل يعتمد على نص الرسالة فقط، ولا يتحقق من هوية المرسل.",
-    "لا يحكم MirrorAI بأن المحتوى صحيح أو كاذب، بل يلفت انتباهك إلى إشارات تستحق التحقق.",
+    "لا يحكم درع القرار بأن المحتوى صحيح أو كاذب، بل يلفت انتباهك إلى إشارات تستحق التحقق.",
     "قد تفوته رسائل احتيال جديدة، وقد ينبّه أحياناً بدون داعٍ. القرار الأخير لك."
   ],
   fr: [
     "L’analyse porte uniquement sur le texte du message ; elle ne vérifie pas l’identité de l’expéditeur.",
-    "MirrorAI ne dit pas si un contenu est vrai ou faux : il attire votre attention sur des signaux à vérifier.",
+    "Bouclier Décision ne dit pas si un contenu est vrai ou faux : il attire votre attention sur des signaux à vérifier.",
     "Il peut manquer de nouvelles arnaques ou alerter sans raison. La décision finale vous appartient."
   ]
 };

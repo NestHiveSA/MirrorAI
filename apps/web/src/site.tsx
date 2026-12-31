@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Lang } from "./i18n";
+import { brandName } from "./brand";
 import { type AssessForm, forms, logicScore, scoreDims } from "./assess";
 
 /** True inside the Android build (Capacitor injects window.Capacitor). */
@@ -13,29 +14,29 @@ const S = {
     heroKicker: "رفيقك الرقمي",
     heroTitle: "قبل أن تصدّق… تحقّق.",
     heroText:
-      "MirrorAI يقرأ معك الرسالة أو المنشور أو الرابط، ويشرح لك بلغة بسيطة مؤشرات الاحتيال والتضليل قبل أن تتخذ قرارك.",
+      "درع القرار يقرأ معك الرسالة أو المنشور أو الرابط، ويشرح لك بلغة بسيطة مؤشرات الاحتيال والتضليل قبل أن تتخذ قرارك.",
     ctaCheck: "افحص رسالة الآن",
     ctaAssess: "قيّم مهاراتك",
     facts: ["مجاني", "بالعربية والفرنسية", "رسالتك لا تغادر جهازك"],
-    madeBy: "منتج من",
+    madeBy: "من العش الرقمي |",
     tilesTitle: "ماذا تريد أن تفعل اليوم؟",
     fieldKicker: "من الميدان إلى الشاشة",
-    fieldTitle: "ثلاث استمارات جُرّبت مع 16 طفلاً",
+    fieldTitle: "ثلاث استمارات وُزّعت على 16 طفلاً",
     fieldText:
-      "قبل أن تصبح رقمية، طُبّقت هذه الاستمارات على الورق مع 16 طفلاً في ورشة ميدانية بآيت أورير، لفهم علاقتهم بالتكنولوجيا وقدرتهم على التفكير والإبداع. اليوم صارت متاحة مجاناً لكل طفل وأسرة ومربٍّ.",
+      "وزعت جمعية العش الرقمي للتربية والثقافة ثلاث استمارات ورقية على 16 طفلاً في الحي بآيت أورير. ويُستفاد من هذه الاستمارات في إعداد أنشطة تربوية؛ لا نعرض نتائج أو ندعي عقد ورشة ميدانية.",
     stats: [
-      { n: "16", l: "طفلاً شاركوا في التجربة" },
+      { n: "16", l: "طفلاً تسلموا الاستمارات" },
       { n: "3", l: "استمارات للتقييم" },
       { n: "6", l: "مراحل في كل نشاط" }
     ],
     method: ["نفهم", "نحلل", "نتحقق", "نقيّم", "نختار", "ننتج"],
     fieldCta: "جرّب الاستمارات",
-    appBadge: "قيد الإنجاز",
-    appTitle: "تطبيق MirrorAI للهاتف",
+    appBadge: "متاح على Google Play",
+    appTitle: "تطبيق درع القرار على Android",
     appText:
-      "نطوّر الآن نسخة MirrorAI للهاتف، بدءاً بأندرويد، بالأدوات نفسها: الفحص والتعلّم والتقييم، ويجري الفحص داخل الهاتف نفسه. سيكون قريباً على Google Play.",
+      "تطبيق درع القرار منشور على Google Play. يمكنك فتح صفحة المتجر الرسمية. يعمل التطبيق على تحليل المؤشرات محلياً.",
     appPoints: ["فحص الرسائل داخل الهاتف", "دروس واختبارات قصيرة", "استمارات التقييم الثلاث"],
-    appButton: "Google Play · قريباً",
+    appButton: "فتح صفحة Google Play",
     assessIntro:
       "ثلاث استمارات قصيرة تساعدك على التعرّف على نفسك: كيف تستعمل التكنولوجيا، وكيف تفكّر وتبدع. لا توجد إجابة «خاطئة» في الاستمارتين الأولى والثانية.",
     privacyNote: "لا نحفظ أي جواب ولا نرسله: كل شيء يُحسب على جهازك ويختفي عند الخروج.",
@@ -66,29 +67,29 @@ const S = {
     heroKicker: "Votre compagnon numérique",
     heroTitle: "Avant de croire… vérifie.",
     heroText:
-      "MirrorAI lit avec vous un message, une publication ou un lien, et explique simplement les signes d’arnaque ou de désinformation avant que vous décidiez.",
+      "Bouclier Décision lit avec vous un message, une publication ou un lien, et explique simplement les signes d’arnaque ou de désinformation avant que vous décidiez.",
     ctaCheck: "Vérifier un message",
     ctaAssess: "Évaluer mes compétences",
     facts: ["Gratuit", "Arabe et français", "Votre message reste sur votre appareil"],
     madeBy: "Un produit",
     tilesTitle: "Que voulez-vous faire aujourd’hui ?",
     fieldKicker: "Du terrain à l’écran",
-    fieldTitle: "Trois questionnaires testés avec 16 enfants",
+    fieldTitle: "Trois questionnaires distribués à 16 enfants",
     fieldText:
-      "Avant d’être numériques, ces questionnaires ont été remplis sur papier par 16 enfants lors d’un atelier à Aït Ourir, pour comprendre leur rapport à la technologie, leur logique et leur créativité. Ils sont désormais gratuits pour chaque enfant, famille et éducateur.",
+      "L’association Nid Numeric a distribué trois questionnaires sur papier à 16 enfants dans le quartier à Aït Ourir. Ils servent à préparer des activités éducatives ; aucun résultat ni atelier réalisé n’est affirmé ici.",
     stats: [
-      { n: "16", l: "enfants ont participé" },
+      { n: "16", l: "enfants destinataires" },
       { n: "3", l: "questionnaires" },
       { n: "6", l: "étapes par activité" }
     ],
     method: ["Comprendre", "Analyser", "Vérifier", "Évaluer", "Choisir", "Créer"],
     fieldCta: "Essayer les questionnaires",
-    appBadge: "En cours",
-    appTitle: "L’application MirrorAI",
+    appBadge: "Disponible sur Google Play",
+    appTitle: "Bouclier Décision pour Android",
     appText:
-      "Nous développons la version mobile de MirrorAI, d’abord sur Android, avec les mêmes outils : vérification, apprentissage et évaluation, la vérification se faisant sur le téléphone. Bientôt sur Google Play.",
+      "Bouclier Décision est publié sur Google Play. Ouvrez sa fiche officielle. L’analyse des signaux se fait localement sur le téléphone.",
     appPoints: ["Vérification sur le téléphone", "Leçons et quiz courts", "Les trois questionnaires"],
-    appButton: "Google Play · bientôt",
+    appButton: "Voir sur Google Play",
     assessIntro:
       "Trois questionnaires courts pour mieux te connaître : ton usage de la technologie, ta logique et ta créativité. Il n’y a pas de « mauvaise » réponse dans les deux premiers.",
     privacyNote: "Nous n’enregistrons ni n’envoyons aucune réponse : tout est calculé sur votre appareil.",
@@ -204,7 +205,7 @@ export function AppSoon({ lang }: { lang: Lang }) {
         <div className="phone-screen">
           <div className="phone-head">
             <img src="/brand/mirrorai-logo.png" alt="" />
-            <b>MirrorAI</b>
+            <b>{brandName[lang]}</b>
           </div>
           <div className="phone-tiles">
             <span className="tone-teal">🔍</span>
@@ -224,9 +225,9 @@ export function AppSoon({ lang }: { lang: Lang }) {
             <li key={p}>{p}</li>
           ))}
         </ul>
-        <span className="store-btn" aria-disabled="true">
+        <a className="store-btn" href="https://play.google.com/store/apps/details?id=ma.nesthive.mirrorai" target="_blank" rel="noopener noreferrer">
           ▶ {s.appButton}
-        </span>
+        </a>
       </div>
     </section>
   );
